@@ -1,119 +1,104 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Admin - LEO CLUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#0B1F45;color:#fff;font-family:'Outfit',sans-serif;overflow-x:hidden}
-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 40px;background:#0A1F44;border-bottom:1.5px solid #C9A86A;position:sticky;top:0;z-index:99}
-.nav-left{display:flex;align-items:center;gap:12px}
-.nav-left img{width:68px;height:68px; border-radius: 50%; object-fit:contain}
-.nav-left span{font-family:'Playfair Display';color:#C9A86A;letter-spacing:2px;font-weight:700;font-size:14px}
-.menu{display:flex;gap:28px;align-items:center}
-.menu button{background:none;border:none;color:#fff;font-size:14px;font-weight:500;cursor:pointer;padding-bottom:4px;border-bottom:2px solid transparent;transition:0.2s}
-.menu button.active{color:#E6C875;border-color:#E6C875}
-.right{display:flex;align-items:center;gap:16px}
-.user{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center}
-.join{background:linear-gradient(180deg,#E6C875,#C9A86A);color:#0A1F44;padding:10px 22px;border-radius:8px;border:none;font-weight:800;cursor:pointer;box-shadow:0 4px 15px rgba(201,168,106,0.4)}
-.hero{display:flex;justify-content:space-between;align-items:center;padding:50px 60px;background:radial-gradient(800px at 70% 40%, rgba(201,168,106,0.18), transparent), linear-gradient(180deg,#0D244A,#0A1F44);position:relative;overflow:hidden}
-.hero-left{max-width:560px}
-.hero-left h1{font-family:'Playfair Display';font-size:64px;color:#E6C875;line-height:0.9;letter-spacing:1px}
-.hero-left h2{color:#E6C875;font-size:18px;letter-spacing:1px;margin-top:8px;font-weight:600}
-.hero-left h3{font-size:30px;margin-top:12px;line-height:1.1}
-.hero-left p{color:#A8B5CC;font-size:13px;line-height:1.6;margin-top:12px}
-.hero-btns{display:flex;gap:14px;margin-top:22px}
-.btn-gold{background:linear-gradient(180deg,#E6C875,#C9A86A);color:#0A1F44;padding:12px 22px;border-radius:8px;border:none;font-weight:800;cursor:pointer}
-.btn-outline{border:1px solid #C9A86A;color:#E6C875;background:transparent;padding:12px 22px;border-radius:8px;font-weight:600;cursor:pointer}
-.hero-right img{width:420px;height:420px;  border-radius: 50%; object-fit:contain;filter:drop-shadow(0 0 30px rgba(201,168,106,0.6)) }
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:22px 60px;background:#2A4A7A}
-.stat{border:1px solid #C9A86A;padding:16px;border-radius:6px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.03)}
-.stat h4{color:#E6C875;font-size:20px}
-.stat p{color:#fff;font-size:11px;opacity:0.7}
-.why{padding:24px 60px;background:#8AA0C2}
-.why h2{text-align:center;color:#0A1F44;font-size:20px;margin-bottom:16px}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:#E8EEF7;border-radius:8px;padding:18px;display:flex;gap:12px}
-.card h4{color:#0A1F44;font-size:15px}
-.card p{color:#4A5A73;font-size:11px;margin-top:4px;line-height:1.4}
-.footer{background:#0A1F44;text-align:center;padding:14px;border-top:1px solid #C9A86A;color:#C9A86A;font-size:11px;letter-spacing:1px}
-.tab{display:none}
-.tab.active{display:block}
-.special-tab-btn{background:linear-gradient(90deg,#FFD700,#FFC400)!important;color:#0A1F44!important;padding:10px 18px!important;border-radius:100px!important;font-weight:900!important;box-shadow:0 5px 20px rgba(255,215,0,0.4)!important}
-.special-box{max-width:480px;margin:40px auto;background:rgba(255,255,255,0.05);border:1.5px solid #FFD700;border-radius:20px;padding:30px;text-align:center}
-.special-box input{width:100%;padding:16px;border-radius:12px;background:rgba(0,0,0,0.4);border:1.5px solid rgba(255,215,0,0.3);color:#FFD700;font-size:26px;letter-spacing:8px;text-align:center;margin-top:12px;outline:none}
-</style>
+body{min-height:100vh;background:radial-gradient(900px at 50% 0,#1b3a78,#0A1931 70%) fixed;color:#fff;font-family:'Outfit',sans-serif;overflow-x:hidden}
+.glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,215,0,.3);border-radius:22px;backdrop-filter:blur(10px)}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{width:100%;max-width:380px;padding:34px;text-align:center;animation:flip 1s backwards}
+h1,h2{font-family:'Playfair Display';color:#FFD700}
+input{width:100%;margin-top:12px;padding:14px;border-radius:12px;border:1px solid rgba(255,215,0,.3);background:rgba(0,0,0,.4);color:#fff;font:inherit}
+input:focus{outline:none;box-shadow:0 0 16px rgba(255,215,0,.5)}
+button,.btn{margin-top:14px;padding:12px 22px;border-radius:99px;border:1.5px solid #FFD700;background:transparent;color:#FFD700;font:900 13px 'Outfit';cursor:pointer;transition:.25s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,215,0,.45)}
+.gold{background:linear-gradient(90deg,#FFD700,#FFA500);color:#000}
+.shake{animation:shake .4s}
+@keyframes shake{25%{translate:-10px 0}75%{translate:10px 0}}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(80deg) scale(.7)}}
+@keyframes up{from{opacity:0;transform:perspective(900px) rotateX(45deg) translateY(60px)}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-bottom:2px solid #FFD700;color:#FFD700;font-weight:900}
+nav button{margin:0;padding:8px 16px}
+main{max-width:1000px;margin:auto;padding:30px 20px}
+.total{padding:30px;text-align:center;animation:up .9s backwards}
+.total b{display:block;font-size:92px;font-weight:900;color:#FFD700;text-shadow:0 0 30px rgba(255,215,0,.5);line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+.stat,.tool{padding:22px;text-align:center;animation:up .9s backwards;transition:transform .2s,box-shadow .3s}
+.stat b{display:block;font-size:40px;color:#E6C875}.stat span,.total span{color:#A8B5CC;font-size:13px}
+.tool{color:#fff;text-decoration:none;display:block}.tool i{display:block;font-style:normal;font-size:40px;margin-bottom:8px}
+.stat:hover,.tool:hover{box-shadow:0 16px 36px rgba(255,215,0,.3)}
+h2{margin-top:32px;font-size:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="login"><div class="glass box" id="box">
+  <h1>🔐 Admin Only</h1>
+  <input id="user" placeholder="Admin Username">
+  <input id="pass" type="password" placeholder="Admin Password">
+  <button class="gold" id="go">Login as Admin</button>
+  <p id="err" style="color:#ff7b7b;font-size:12px;margin-top:10px" hidden>Wrong username or password</p>
+  <a class="btn" href="index.html">← Back to Home</a>
+</div></div>
 
-<!-- ADMIN LOGIN SCREEN -->
-<div id="loginScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px">
-  <div style="background:rgba(255,255,255,0.05);border:2px solid #FFD700;border-radius:24px;padding:32px;max-width:380px;width:100%;text-align:center">
-    <div style="font-size:50px">🔐</div>
-    <h2 style="color:#FFD700;margin-top:10px">Admin Only</h2>
-    <p style="color:#8DA2C3;font-size:12px;margin-top:6px"></p>
-
-    <input id="adminUser" placeholder="Admin Username" style="width:100%;margin-top:18px;background:rgba(0,0,0,0.4);border:1px solid rgba(201,168,106,0.2);border-radius:12px;padding:14px;color:#fff">
-    <input id="adminPass" type="password" placeholder="Admin Password" style="width:100%;margin-top:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(201,168,106,0.2);border-radius:12px;padding:14px;color:#fff">
-
-    <button onclick="adminLogin()" style="width:100%;margin-top:14px;background:linear-gradient(90deg,#FFD700,#FFC400);color:#000;padding:14px;border-radius:100px;border:none;font-weight:900;cursor:pointer">Login as Admin →</button>
-    <p id="loginErr" style="color:#EF4444;font-size:11px;margin-top:10px;display:none">❌ Wrong username or password!</p>
-
-    <button onclick="location.href='index.html'" style="margin-top:16px;background:transparent;border:none;color:#6B7280;font-size:11px;cursor:pointer">← Back to Home</button>
-  </div>
+<div id="panel" hidden>
+  <nav><span>👑 ADMIN PANEL</span><button id="out">Logout</button></nav>
+  <main>
+    <div class="glass total"><span>Total members</span><b data-n="total"></b><span>LEO CLUB OF WHC</span></div>
+    <div class="grid">
+      <div class="glass stat"><b data-n="exco"></b><span>Executive committee</span></div>
+      <div class="glass stat" style="animation-delay:.15s"><b data-n="new"></b><span>New members this year</span></div>
+      <div class="glass stat" style="animation-delay:.3s"><b data-n="projects"></b><span>Projects</span></div>
+    </div>
+    <h2>Admin tools</h2>
+    <div class="grid">
+      <a class="glass tool" href="Certificate.html"><i>🎓</i>Create certificate</a>
+      <a class="glass tool" href="Idcard.html" style="animation-delay:.15s"><i>🪪</i>Create ID card</a>
+      <a class="glass tool" href="#" id="edit" style="animation-delay:.3s"><i>📰</i>Update news</a>
+      <a class="glass tool" href="news.html" style="animation-delay:.45s"><i>👀</i>View news page</a>
+    </div>
+  </main>
 </div>
 
-<!-- ADMIN PANEL - ONLY AFTER LOGIN -->
-<div id="adminPanel" style="display:none">
-  <nav style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:#0A1F44;border-bottom:2px solid #FFD700">
-    <div style="color:#FFD700;font-weight:900">👑 ADMIN PANEL </div>
-    <div style="display:flex;gap:10px">
-      <span style="background:#22C55E;color:#fff;padding:6px 12px;border-radius:100px;font-size:10px;font-weight:800">● ADMIN LOGGED IN</span>
-      <button onclick="adminLogout()" style="border:1px solid #EF4444;color:#EF4444;padding:6px 14px;border-radius:100px;background:transparent;font-size:11px;cursor:pointer">Logout</button>
-    </div>
-  </nav>
-
- </div>
-<br><br><br>
-<div class="menu">
-    <button class="active" onclick="openTab('home',this)">Home</button>
-     <a href="Certificate.html" ><button >CREATE CERTIFICATE</button></a>
-     <a href="Idcard.html" ><button>CREATE ID CARD</button></a></div>
-     
-</body>
-
 <script>
-// *** ADMIN LOGIN - CHANGE THIS! ***
+// ===== 👇 GANAN WENAS KARANNA METHANA (null nam "—" penawa) =====
+const COUNTS = { total: 50, exco: null, new: null, projects: 1 };
+// News Google Sheet eke samanya (edit) link eka
+const NEWS_SHEET = "";
+// ================================================================
 const ADMIN_USER = "leoadmin";
-const ADMIN_PASS = "leo2026"; // <-- meka maru karanna !
-
-
-
-
-function adminLogin(){
-  const u = document.getElementById('adminUser').value;
-  const p = document.getElementById('adminPass').value;
-  if(u===ADMIN_USER && p===ADMIN_PASS){
-    localStorage.setItem('leoAdmin','true');
-    showPanel();
+const ADMIN_PASS = "leo2026";
+const $ = id => document.getElementById(id);
+function count(el, end){
+  if(end===null){ el.textContent='—'; return; }
+  const t0=performance.now();
+  (function step(t){ const k=Math.max(0,Math.min((t-t0)/1500,1)); el.textContent=Math.round(end*k); if(k<1) requestAnimationFrame(step); })(t0);
+}
+function show(){
+  $('login').style.display='none'; $('panel').hidden=false;
+  document.querySelectorAll('[data-n]').forEach(el=>count(el,COUNTS[el.dataset.n]));
+}
+function login(){
+  if($('user').value===ADMIN_USER && $('pass').value===ADMIN_PASS){
+    try{ localStorage.setItem('leoAdmin','true'); }catch(e){}
+    show();
   } else {
-    document.getElementById('loginErr').style.display='block';
+    $('err').hidden=false; const b=$('box'); b.style.animation='none'; b.offsetWidth; b.style.animation=''; b.classList.remove('shake'); b.offsetWidth; b.classList.add('shake');
   }
 }
-function adminLogout(){
-  localStorage.removeItem('leoAdmin');
-  location.reload();
-}
-function showPanel(){
-  document.getElementById('loginScreen').style.display='none';
-  document.getElementById('adminPanel').style.display='block';
-  renderAdminBoard();
-}
-if(localStorage.getItem('leoAdmin')==='true') showPanel();
-
-
+$('go').onclick=login;
+$('pass').onkeydown=e=>{ if(e.key==='Enter') login(); };
+$('out').onclick=()=>{ localStorage.removeItem('leoAdmin'); location.reload(); };
+$('edit').onclick=e=>{ e.preventDefault(); if(NEWS_SHEET) window.open(NEWS_SHEET,'_blank'); else alert('admin.html eke NEWS_SHEET ekata Google Sheet link eka danna'); };
+document.querySelectorAll('.tool,.stat').forEach(c=>{
+  c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*16}deg)`;};
+  c.onpointerleave=()=>c.style.transform='';
+  c.addEventListener('animationend',()=>c.style.animation='none');
+});
+try{ if(localStorage.getItem('leoAdmin')==='true') show(); }catch(e){}
 </script>
 </body>
 </html>
