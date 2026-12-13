@@ -194,7 +194,7 @@ EVENT.sponsors.forEach(function(s){
 var tBox = document.getElementById('teamGrid');
 EVENT.team.forEach(function(m){
   var d = document.createElement('div'); d.className = 'team-card';
-  d.innerHTML = '<img src="'+m.photo+'" onerror="this.src=\'https://i.pravatar.cc/150?img=12\'"><b>'+m.name+'</b><span>'+m.role+'</span><small>'+m.task+'</small>';
+  d.innerHTML = '<img src="'+m.photo+'" onerror="this.onerror=null;this.src=\'hero_logo.png\'"><b>'+m.name+'</b><span>'+m.role+'</span><small>'+m.task+'</small>';
   tBox.appendChild(d);
 });
 function getLink(){ return EVENT.siteLink ? EVENT.siteLink : window.location.href; }
@@ -208,5 +208,78 @@ function copyLink(){
   else { prompt("Copy:", link); }
 }
 </script>
+<!-- ===== SUPER ANIMATIONS START ===== -->
+<style>
+#p-bar{position:fixed;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#FFD700,#FFA500);transform-origin:left;transform:scaleX(0);z-index:200}
+#heroImg{animation:p-zoom 14s ease-in-out infinite alternate}
+@keyframes p-zoom{to{scale:1.18}}
+.badge{animation:p-pulse 1.8s infinite}
+@keyframes p-pulse{0%{box-shadow:0 0 0 0 rgba(255,215,0,.8)}100%{box-shadow:0 0 0 14px rgba(255,215,0,0)}}
+.p-float{position:absolute;bottom:-30px;opacity:0;pointer-events:none;animation:p-rise linear infinite}
+@keyframes p-rise{15%,80%{opacity:.8}to{transform:translateY(-95vh) rotateY(720deg)}}
+.p-card{transition:transform .25s,box-shadow .3s,border-color .3s}
+.p-card:hover{box-shadow:0 16px 34px rgba(255,215,0,.35);border-color:#FFD700}
+.team-card img{box-shadow:0 0 0 0 rgba(255,215,0,.6);animation:p-pulse 2.4s infinite}
+.quote{animation:p-glow 3s ease-in-out infinite}
+@keyframes p-glow{50%{box-shadow:0 0 45px rgba(255,215,0,.6)}}
+.timeline{border-left-color:#2A2A35;position:relative}
+.timeline::before{content:"";position:absolute;left:-3px;top:0;bottom:0;width:3px;background:#FFD700;transform-origin:top;transform:scaleY(var(--p,0))}
+#p-box{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+#p-box img{width:auto;max-width:100%;max-height:100%}
+.btn-wa,.btn-copy,.next-box a{transition:scale .2s}.btn-wa:hover,.btn-copy:hover,.next-box a:hover{scale:1.07}
+@media(prefers-reduced-motion:reduce){#heroImg,.badge,.quote,.team-card img{animation:none}}
+</style>
+<script>
+(function(){
+  var box=document.createElement('div'); box.id='p-box'; var big=document.createElement('img'); box.appendChild(big); document.body.appendChild(box);
+  box.onclick=function(){box.style.display='none';};
+  addEventListener('keydown',function(e){ if(e.key==='Escape') box.style.display='none'; });
+  document.getElementById('gallery').addEventListener('click',function(e){
+    if(e.target.tagName!=='IMG') return;
+    e.stopPropagation(); big.src=e.target.src; box.style.display='flex';
+    if(big.animate) big.animate([{transform:'perspective(900px) rotateY(80deg) scale(.4)',opacity:0},{transform:'none',opacity:1}],500);
+  },true);
+  var tl=document.getElementById('timeline'), bar=document.createElement('div'); bar.id='p-bar'; document.body.appendChild(bar);
+  function scroll(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')';
+    var r=tl.getBoundingClientRect();
+    tl.style.setProperty('--p',Math.max(0,Math.min((innerHeight*.75-r.top)/r.height,1)));
+  }
+  addEventListener('scroll',scroll,{passive:true}); scroll();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ease='cubic-bezier(.2,.8,.2,1)';
+  var h=document.getElementById('heroTitle'), words=h.textContent.split(' '); h.textContent='';
+  words.forEach(function(w,i){
+    var s=document.createElement('span'); s.textContent=w; s.style.display='inline-block'; h.appendChild(s); h.appendChild(document.createTextNode(' '));
+    s.animate([{opacity:0,transform:'perspective(600px) rotateX(-90deg) translateY(60px)'},{opacity:1,transform:'none'}],{duration:900,delay:300+i*250,easing:ease,fill:'backwards'});
+  });
+  var hero=document.querySelector('.hero');
+  for(var i=0;i<12;i++){
+    var f=document.createElement('span'); f.className='p-float'; f.textContent=['','','',''][i%4];
+    f.style.left=(i*8+3)+'%'; f.style.fontSize=(16+Math.random()*16)+'px';
+    f.style.animationDuration=(8+Math.random()*7)+'s'; f.style.animationDelay=(Math.random()*6)+'s'; hero.appendChild(f);
+  }
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el=en.target, i=Array.from(el.parentNode.children).indexOf(el), d=i%2?1:-1;
+      var from=el.tagName==='H2'?'translateY(40px)':'perspective(800px) translateX('+d*80+'px) rotateY('+d*-60+'deg)';
+      el.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],{duration:1000,delay:(i%4)*130,easing:ease,fill:'backwards'});
+      io.unobserve(el);
+    });
+  },{threshold:.2});
+  document.querySelectorAll('.wrap h2,.info,.gallery img,.t-item,.sponsor-card,.team-card,.quote,.next-box').forEach(function(el){io.observe(el);});
+  document.querySelectorAll('.info,.sponsor-card,.team-card').forEach(function(c){
+    c.classList.add('p-card');
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(700px) rotateY('+x*16+'deg) rotateX('+(-y*16)+'deg) scale(1.03)';
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform='';});
+  });
+})();
+</script>
+<!-- ===== SUPER ANIMATIONS END ===== -->
 </body>
 </html>
