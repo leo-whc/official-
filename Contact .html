@@ -19,7 +19,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
 </style>
 </head>
 <body>
-
+<div id="glow"></div>
 <nav>
     <div class="nav-left">
   
@@ -93,7 +93,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
         <div style="display:flex;gap:8px"><span>📞</span><span style="color:#C5D1E8;font-size:11px">+94 7X XXX XXXX (Contact to click here ⇩)</span></div>
         <div style="display:flex;gap:8px;margin-top:6px"><span>✉️</span><span style="color:#C5D1E8;font-size:11px">dinez28430@gmail.com</span></div>
       </div>
-           <a href="https://wa.me/0703426300?text=LEO CLUB TREASURER - " > <button style="width:100%;margin-top:12px;background:transparent;border:1.5px solid #CD7F32;color:#CD7F32;padding:10px;border-radius:100px;font-weight:800;font-size:11px;cursor:pointer">📞 Contact TREASURER</button></a>
+           <a href="https://wa.me/94703426300?text=LEO CLUB TREASURER - " > <button style="width:100%;margin-top:12px;background:transparent;border:1.5px solid #CD7F32;color:#CD7F32;padding:10px;border-radius:100px;font-weight:800;font-size:11px;cursor:pointer">📞 Contact TREASURER</button></a>
 
     </div>
 
@@ -106,7 +106,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
         <div style="display:flex;gap:8px"><span>📞</span><span style="color:#C5D1E8;font-size:11px">+94 7X XXX XXXX (Contact to click here ⇩)</span></div>
         <div style="display:flex;gap:8px;margin-top:6px"><span>✉️</span><span style="color:#C5D1E8;font-size:11px">mvd100322@gmail.com</span></div>
       </div>
-           <a href="https://wa.me/0715616736?text=LEO CLUB Ass.TREASURER - " > <button style="width:100%;margin-top:12px;background:transparent;border:1.5px solid #CD7F32;color:#CD7F32;padding:10px;border-radius:100px;font-weight:800;font-size:11px;cursor:pointer">📞 Contact TREASURER</button></a>
+           <a href="https://wa.me/94715616736?text=LEO CLUB Ass.TREASURER - " > <button style="width:100%;margin-top:12px;background:transparent;border:1.5px solid #CD7F32;color:#CD7F32;padding:10px;border-radius:100px;font-weight:800;font-size:11px;cursor:pointer">📞 Contact TREASURER</button></a>
 
     </div>
 
@@ -133,7 +133,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
         <div style="display:flex;gap:8px"><span>📞</span><span style="color:#C5D1E8;font-size:11px">+94 7X XXX XXXX (Contact to click here ⇩ )</span></div>
         <div style="display:flex;gap:8px;margin-top:6px"><span>✉️</span><span style="color:#C5D1E8;font-size:11px">dewminirameshika6@gmail.com</span></div>
       </div>
-            <a href="https://wa.me/0720803118?text=LEO CLUB MEMBERSHIP DIRECTOR - " > <button style="width:100%;margin-top:12px;background:transparent;border:1.5px solid #CD7F32;color:#CD7F32;padding:10px;border-radius:100px;font-weight:800;font-size:11px;cursor:pointer">📞 Contact MEMBERSHIP DIRECTOR</button></a>
+            <a href="https://wa.me/94720803118?text=LEO CLUB MEMBERSHIP DIRECTOR - " > <button style="width:100%;margin-top:12px;background:transparent;border:1.5px solid #CD7F32;color:#CD7F32;padding:10px;border-radius:100px;font-weight:800;font-size:11px;cursor:pointer">📞 Contact MEMBERSHIP DIRECTOR</button></a>
 
     </div>
 
@@ -149,7 +149,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
                 <div style="display:flex;gap:8px;margin-top:6px"><span>⭕</span><span style="color:#C5D1E8;font-size:11px">SITE DEVERLOPER</span></div>
 
       </div>
-            <a href="https://wa.me/0773053603?text=LEO CLUB MEADIA DIRECTOR -   " > <button style="width:100%;margin-top:12px;background:transparent;border:1.5px solid #CD7F32;color:#CD7F32;padding:10px;border-radius:100px;font-weight:800;font-size:11px;cursor:pointer">📞 Contact MEADIA DERECTOR</button></a>
+            <a href="https://wa.me/94773053603?text=LEO CLUB MEADIA DIRECTOR -   " > <button style="width:100%;margin-top:12px;background:transparent;border:1.5px solid #CD7F32;color:#CD7F32;padding:10px;border-radius:100px;font-weight:800;font-size:11px;cursor:pointer">📞 Contact MEADIA DERECTOR</button></a>
 
     </div>
 
@@ -172,6 +172,64 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
 
 </div>
 
-<script>function goHome(){window.location.href="index.html";}</script>
+<script>function goHome(){window.location.href="index.html";}
+  var glow = document.getElementById('glow');
+  if(glow){
+    document.addEventListener('mousemove', function(e){
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  }
+</script>
+<!-- ===== ANIMATIONS START ===== -->
+<style>
+body{overflow-x:hidden}
+#glow{position:fixed;left:-500px;top:0;width:360px;height:360px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,215,0,.14),transparent 65%);pointer-events:none;z-index:97}
+h1{background:linear-gradient(100deg,#E6C875 30%,#fff 50%,#FFA500 70%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:c-shine 3.5s linear infinite}
+@keyframes c-shine{from{background-position:150% 0}to{background-position:-150% 0}}
+.team-card{transition:transform .2s,box-shadow .3s,border-color .3s}
+.team-card::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-20deg);pointer-events:none}
+.team-card:hover::after{left:130%;transition:left .8s}
+.team-card:hover .avatar{animation:c-flip .9s}
+@keyframes c-flip{to{transform:rotateY(360deg)}}
+.avatar{animation:c-ring 2.4s infinite}
+@keyframes c-ring{0%{box-shadow:0 0 0 0 rgba(255,215,0,.6)}100%{box-shadow:0 0 0 14px rgba(255,215,0,0)}}
+input,textarea{transition:box-shadow .3s}input:focus,textarea:focus{outline:none;box-shadow:0 0 16px rgba(255,215,0,.5)}
+button{transition:scale .25s,box-shadow .25s}button:hover{scale:1.04;box-shadow:0 0 20px rgba(255,215,0,.45)}
+@media(max-width:700px){.team-card{transform:none!important}}
+@media(prefers-reduced-motion:reduce){h1,.avatar,.team-card:hover .avatar{animation:none}}
+</style>
+<script>
+(function(){
+  // Send Message button eka WhatsApp ekata
+  var msg=document.querySelector('textarea'), inputs=document.querySelectorAll('input');
+  msg.nextElementSibling.addEventListener('click',function(){
+    if(!msg.value.trim()){ msg.focus(); return; }
+    var t='LEO CLUB website message\nName: '+inputs[0].value+'\nEmail: '+inputs[1].value+'\n\n'+msg.value;
+    window.open('https://wa.me/94773053603?text='+encodeURIComponent(t),'_blank');
+  });
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ease='cubic-bezier(.2,.8,.2,1)';
+  var cards=Array.from(document.querySelectorAll('.team-card'));
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el=en.target, i=Math.max(cards.indexOf(el),0)%3;
+      el.animate([{opacity:0,transform:'perspective(1000px) rotateY(-80deg) translateY(70px) scale(.8)'},{opacity:1,transform:el.style.transform||'none'}],{duration:1100,delay:i*180,easing:ease,fill:'backwards'});
+      io.unobserve(el);
+    });
+  },{threshold:.15});
+  cards.concat(msg.parentNode).forEach(function(el){io.observe(el);});
+  cards.forEach(function(c){
+    var base=c.style.transform;
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(800px) rotateY('+x*14+'deg) rotateX('+(-y*14)+'deg) scale(1.03)';
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform=base;});
+  });
+})();
+</script>
+<!-- ===== ANIMATIONS END ===== -->
 </body>
 </html>
