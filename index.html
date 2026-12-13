@@ -6,222 +6,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LEO CLUB | Official Homepage</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#0B1F45;color:#fff;font-family:'Outfit',sans-serif;overflow-x:hidden}
-*{box-sizing: border-box;}
-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 40px;background:#0A1F44;border-bottom:1.5px solid #C9A86A;position:sticky;top:0;z-index:99}
-.nav-left{display:flex;align-items:center;gap:12px}
-.nav-left img{width:68px;height:68px; border-radius: 50%; object-fit:contain}
-.nav-left span{font-family:'Playfair Display';color:#C9A86A;letter-spacing:2px;font-weight:700;font-size:14px}
-.menu{display:flex;gap:28px;align-items:center}
-.menu button{background:none;border:none;color:#fff;font-size:14px;font-weight:500;cursor:pointer;padding-bottom:4px;border-bottom:2px solid transparent;transition:0.2s}
-.menu button.active{color:#E6C875;border-color:#E6C875}
-.right{display:flex;align-items:center;gap:16px}
-.user{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center}
-.join{background:linear-gradient(180deg,#E6C875,#C9A86A);color:#0A1F44;padding:10px 22px;border-radius:8px;border:none;font-weight:800;cursor:pointer;box-shadow:0 4px 15px rgba(201,168,106,0.4)}
-.hero{display:flex;justify-content:space-between;align-items:center;padding:50px 60px;background:radial-gradient(800px at 70% 40%, rgba(201,168,106,0.18), transparent), linear-gradient(180deg,#0D244A,#0A1F44);position:relative;overflow:hidden}
-.hero-left{max-width:560px}
-.hero-left h1{font-family:'Playfair Display';font-size:64px;color:#E6C875;line-height:0.9;letter-spacing:1px}
-.hero-left h2{color:#E6C875;font-size:18px;letter-spacing:1px;margin-top:8px;font-weight:600}
-.hero-left h3{font-size:30px;margin-top:12px;line-height:1.1}
-.hero-left p{color:#A8B5CC;font-size:13px;line-height:1.6;margin-top:12px}
-.hero-btns{display:flex;gap:14px;margin-top:22px}
-.btn-gold{background:linear-gradient(180deg,#E6C875,#C9A86A);color:#0A1F44;padding:12px 22px;border-radius:8px;border:none;font-weight:800;cursor:pointer}
-.btn-outline{border:1px solid #C9A86A;color:#E6C875;background:transparent;padding:12px 22px;border-radius:8px;font-weight:600;cursor:pointer}
-.hero-right img{width:420px;height:420px;  border-radius: 50%; object-fit:contain;filter:drop-shadow(0 0 30px rgba(201,168,106,0.6)) }
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:22px 60px;background:#2A4A7A}
-.stat{border:1px solid #C9A86A;padding:16px;border-radius:6px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.03)}
-.stat h4{color:#E6C875;font-size:20px}
-.stat p{color:#fff;font-size:11px;opacity:0.7}
-.why{padding:24px 60px;background:#8AA0C2}
-.why h2{text-align:center;color:#0A1F44;font-size:20px;margin-bottom:16px}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:#E8EEF7;border-radius:8px;padding:18px;display:flex;gap:12px}
-.card h4{color:#0A1F44;font-size:15px}
-.card p{color:#4A5A73;font-size:11px;margin-top:4px;line-height:1.4}
-.footer{background:#0A1F44;text-align:center;padding:14px;border-top:1px solid #C9A86A;color:#C9A86A;font-size:11px;letter-spacing:1px}
-.tab{display:none}
-.tab.active{display:block}
-.special-tab-btn{background:linear-gradient(90deg,#FFD700,#FFC400)!important;color:#0A1F44!important;padding:10px 18px!important;border-radius:100px!important;font-weight:900!important;box-shadow:0 5px 20px rgba(255,215,0,0.4)!important}
-.special-box{max-width:480px;margin:40px auto;background:rgba(255,255,255,0.05);border:1.5px solid #FFD700;border-radius:20px;padding:30px;text-align:center}
-.special-box input{width:100%;padding:16px;border-radius:12px;background:rgba(0,0,0,0.4);border:1.5px solid rgba(255,215,0,0.3);color:#FFD700;font-size:26px;letter-spacing:8px;text-align:center;margin-top:12px;outline:none}
-#grid{display: grid;grid-template-columns: 1fr  1fr;gap: 10px;}
-@media(max-width:769px){
-  #grid{ grid-template-columns: 1fr!important;}
-}
-
-/* ===== MOBILE / TABLET RESPONSIVE FIX ===== */
-html,body{width:100%;max-width:100%;overflow-x:hidden}
-img{max-width:100%;height:auto}
-nav{min-height:76px;padding:10px 16px;gap:10px}
-.nav-left{min-width:0;flex:1}
-.nav-left img{width:48px;height:48px;flex:0 0 48px}
-.nav-left span{font-size:13px;white-space:nowrap}
-.menu-toggle{
-  display:none;
-  width:44px;height:44px;border:1px solid #C9A86A;border-radius:10px;
-  background:rgba(201,168,106,.08);color:#E6C875;font-size:23px;
-  cursor:pointer;align-items:center;justify-content:center;flex:0 0 auto;
-}
-.menu{flex-wrap:wrap}
-@media (max-width:900px){
-  nav{position:sticky;top:0}
-  .menu-toggle{display:flex}
-  .menu{
-    display:none;
-    position:absolute;left:10px;right:10px;top:70px;
-    flex-direction:column;align-items:stretch;gap:5px;
-    padding:10px;background:#081a38;
-    border:1px solid #C9A86A;border-radius:14px;
-    box-shadow:0 18px 40px rgba(0,0,0,.45);
-    max-height:calc(100vh - 85px);overflow-y:auto;
-  }
-  .menu.open{display:flex}
-  .menu a{display:block;width:100%;text-decoration:none}
-  .menu button{
-    width:100%;text-align:left;padding:13px 14px;
-    border-radius:9px;border-bottom:0!important;font-size:14px;
-  }
-  .menu button:hover,.menu button.active{background:rgba(230,200,117,.12);color:#E6C875}
-  .special-tab-btn{text-align:center!important}
-  .hero{flex-direction:column;text-align:center;padding:34px 18px 28px;gap:28px}
-  .hero-left{max-width:100%;width:100%}
-  .hero-left h1{font-size:clamp(42px,14vw,62px)}
-  .hero-left h2{font-size:15px}
-  .hero-left h3{font-size:25px}
-  .hero-left p{font-size:13px}
-  .hero-btns{justify-content:center;flex-wrap:wrap}
-  .hero-btns button{min-width:170px}
-  .hero-right{width:100%;display:flex;justify-content:center}
-  .hero-right img{width:min(72vw,300px);height:auto;aspect-ratio:1/1}
-  .stats{grid-template-columns:1fr;padding:18px}
-  .stat{min-width:0}
-  .why{padding:24px 18px}
-  .why-grid{grid-template-columns:1fr}
-  #sponsors{padding:30px 0!important}
-  #sponsors>div{padding-left:14px!important;padding-right:14px!important}
-}
-@media (max-width:480px){
-  nav{padding:9px 12px}
-  .nav-left img{width:42px;height:42px;flex-basis:42px}
-  .nav-left span{font-size:12px;letter-spacing:1.5px}
-  .hero{padding:28px 14px 24px}
-  .hero-left h3{font-size:22px}
-  .hero-btns{flex-direction:column;align-items:stretch}
-  .hero-btns button{width:100%;min-width:0}
-  .stat{padding:14px}
-  .stat h4{font-size:18px}
-  .why h2{font-size:19px}
-  .card{padding:15px}
-  #sponsors h2{font-size:23px!important}
-  #sponsors [style*="min-width:160px"]{min-width:135px!important}
-}
-
-/* ===== PREMIUM SPONSOR EXPERIENCE ===== */
-.sponsor-card{
-  cursor:pointer;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
-  overflow:hidden;
-}
-.sponsor-card:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 18px 45px rgba(255,215,0,.18);border-color:#fff!important}
-.sponsor-logo{width:78px!important;height:78px!important;object-fit:contain!important;padding:6px;background:#fff;border-radius:16px;margin:0 auto;box-shadow:0 8px 25px rgba(0,0,0,.25)}
-.sponsor-card .tap{font-size:9px;color:#8DA2C3;margin-top:8px}
-.sponsor-modal{position:fixed;inset:0;background:rgba(2,8,20,.82);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}
-.sponsor-modal.show{display:flex;animation:fadeIn .25s ease}
-.sponsor-dialog{width:min(560px,100%);background:linear-gradient(145deg,#10284f,#07152e);border:1px solid rgba(255,215,0,.55);border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.6);padding:26px;position:relative;animation:popIn .3s ease}
-.sponsor-close{position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,215,0,.35);background:rgba(255,255,255,.05);color:#FFD700;font-size:20px;cursor:pointer}
-.sponsor-dialog-head{text-align:center;padding:8px 20px 18px}
-.sponsor-dialog-logo{width:100px;height:100px;object-fit:contain;background:#fff;border-radius:22px;padding:8px;box-shadow:0 0 35px rgba(255,215,0,.18)}
-.sponsor-dialog h3{font-family:'Playfair Display';font-size:27px;color:#fff;margin-top:14px}
-.sponsor-badge{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:99px;background:#FFD700;color:#111;font-size:10px;font-weight:900;letter-spacing:1px}
-.sponsor-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.sponsor-detail{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:13px}
-.sponsor-detail b{display:block;color:#FFD700;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
-.sponsor-detail span{color:#dce5f5;font-size:12px;line-height:1.45}
-.sponsor-note{margin-top:14px;padding:14px;border-left:3px solid #FFD700;background:rgba(255,215,0,.06);border-radius:10px;color:#b9c7dc;font-size:12px;line-height:1.55}
-.sponsor-actions{display:flex;gap:10px;margin-top:16px}
-.sponsor-actions button{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;cursor:pointer}
-.sponsor-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff}
-.sponsor-done{background:rgba(255,255,255,.08);color:#FFD700;border:1px solid rgba(255,215,0,.3)!important}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes popIn{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:none}}
-@media(max-width:560px){
- .sponsor-dialog{padding:20px;border-radius:20px}
- .sponsor-details{grid-template-columns:1fr}
- .sponsor-dialog h3{font-size:23px}
-}
-
-
-/* ===== ULTIMATE PREMIUM SPONSOR SHOWCASE ===== */
-#sponsors{position:relative;background:
- radial-gradient(circle at 15% 20%,rgba(255,215,0,.10),transparent 28%),
- radial-gradient(circle at 85% 70%,rgba(0,180,255,.07),transparent 30%),
- linear-gradient(135deg,#050d1d 0%,#0b1932 48%,#071426 100%)!important}
-#sponsors:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.035) 50%,transparent 80%);animation:sponsorShine 7s linear infinite}
-.sponsor-section-wrap{position:relative;z-index:2}
-.sponsor-hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(255,215,0,.55);border-radius:999px;background:rgba(255,215,0,.08);box-shadow:0 0 25px rgba(255,215,0,.10)}
-.sponsor-title{font-size:clamp(28px,5vw,42px)!important;letter-spacing:-.5px;text-shadow:0 0 25px rgba(255,215,0,.12)}
-.sponsor-title span{background:linear-gradient(90deg,#fff,#FFD700,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:titleGold 3s linear infinite}
-.sponsor-subtitle{max-width:650px;margin:9px auto 0!important;font-size:13px!important;line-height:1.6;color:#9fb0ca!important}
-.sponsor-level-head{padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,rgba(255,215,0,.08),transparent);border:1px solid rgba(255,215,0,.12)}
-.sponsor-card{min-height:205px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;position:relative!important}
-.sponsor-card:after{content:"";position:absolute;inset:1px;border-radius:15px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.10),transparent 35%,rgba(255,215,0,.07));opacity:.7}
-.sponsor-card .sponsor-logo,.sponsor-card .sponsor-logo~*{position:relative;z-index:2}
-.sponsor-card .sponsor-logo{transition:transform .35s ease,filter .35s ease;box-shadow:0 10px 30px rgba(0,0,0,.28)}
-.sponsor-card:hover .sponsor-logo{transform:scale(1.08) rotate(-2deg);filter:drop-shadow(0 0 15px rgba(255,215,0,.35))}
-.sponsor-featured{box-shadow:0 0 0 1px rgba(255,215,0,.18),0 20px 55px rgba(255,215,0,.12)!important}
-.sponsor-crown{position:absolute;left:14px;top:12px;font-size:18px;animation:crownFloat 2.2s ease-in-out infinite;z-index:3}
-.sponsor-click-label{margin-top:8px;color:#91a4c2;font-size:9px;letter-spacing:.6px}
-.sponsor-scroll-shell{box-shadow:inset 20px 0 25px -25px #000,inset -20px 0 25px -25px #000}
-.sponsor-mini{transition:.3s ease;cursor:pointer;position:relative}
-.sponsor-mini:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(255,255,255,.10)}
-.sponsor-chip{transition:.25s ease;cursor:pointer}
-.sponsor-chip:hover{transform:translateY(-2px);background:rgba(205,127,50,.13)!important;border-color:#CD7F32!important;color:#fff!important}
-.sponsor-cta{position:relative;overflow:hidden!important;box-shadow:0 18px 45px rgba(255,165,0,.15)}
-.sponsor-cta:before{content:"";position:absolute;top:-60%;left:-30%;width:25%;height:220%;background:rgba(255,255,255,.32);transform:rotate(22deg);animation:ctaSweep 4s ease-in-out infinite}
-.sponsor-cta>*{position:relative;z-index:2}
-.sponsor-cta button{transition:.25s ease}
-.sponsor-cta button:hover{transform:scale(1.04);box-shadow:0 8px 25px rgba(0,0,0,.3)}
-.sponsor-modal{background:rgba(1,5,15,.88)!important}
-.sponsor-dialog{background:
- radial-gradient(circle at 50% 0%,rgba(255,215,0,.12),transparent 30%),
- linear-gradient(145deg,#122b55,#050e1e)!important;
- border:1px solid rgba(255,215,0,.55)!important}
-.sponsor-dialog:before{content:"";position:absolute;inset:1px;border-radius:25px;border:1px solid rgba(255,255,255,.05);pointer-events:none}
-.sponsor-dialog-logo{box-shadow:0 0 45px rgba(255,215,0,.22)!important}
-.sponsor-detail{transition:.25s ease}
-.sponsor-detail:hover{transform:translateY(-2px);background:rgba(255,215,0,.07)}
-@keyframes sponsorShine{0%{transform:translateX(-30%)}100%{transform:translateX(30%)}}
-@keyframes titleGold{to{background-position:200% center}}
-@keyframes crownFloat{50%{transform:translateY(-4px) rotate(3deg)}}
-@keyframes ctaSweep{0%,55%{left:-35%}100%{left:125%}}
-@media(max-width:600px){
- .sponsor-card{min-height:190px!important}
- .sponsor-title{line-height:1.05!important}
- .sponsor-cta{padding:18px!important}
-}
-
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
+
+<script>
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-zoom').forEach(el=>{
+  observer.observe(el);
+});
+</script>
+
 <body>
+
+<!-- MOUSE ELIYA -->
+<div id="glow"></div>
+
+ <div id="intro">
+  <div class="intro-word"><span>L</span><span>E</span><span>O</span><span>&nbsp;</span><span>C</span><span>L</span><span>U</span><span>B</span><span>&nbsp;</span><span>O</span><span>F</span><span>&nbsp;</span><span>W</span><span>H</span><span>C</span></div>
+  <div class="intro-sub">WELCOME</div>
+</div>
 
 <nav>
   <div class="nav-left">
     <img src="nav_img.png" alt="LEO CLUB LOGO">
-    <span>LEO CLUB</span>
+    <span>LEO CLUB OF W.H.C</span>
   </div>
   <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
   <div class="menu">
     <button class="active" onclick="openTab('home',this)">Home</button>
      <a href="about.html" ><button >About</button></a>
-     <a href="event.html" ><button>Events</button></a>
+     <a href="event.html"  ><button>Events</button></a>
      <a href="Membership .html" ><button>Membership</button></a>
     <a href="Impact .html" ><button >Impact</button></a>
-    <a href="project_update.html" ><button>Projects</button></a>
+    <a href="project.html" ><button>Projects</button></a>
     <a href="Contact .html" ><button>Contact</button></a>
-    <a href="admin.html" ><button>🔐ADMIN</button></a>
-    
-    <a href="project3.html"><button class="special-tab-btn" >🎉 MEGA DRAW</button></a>
+    <a href="admin.html" ><button blocked="block" >🔐ADMIN</button></a>
+        <a href=""><button class="special-tab-btn" >News</button></a>
+
+
+
+<div class="reveal">
+
+
+
+
+
+    <a href="project3.html"><button class="special-tab-btn" class="page-link">🎉 MEGA DRAW</button></a>
   </div>
   
 </nav>
@@ -230,7 +60,7 @@ nav{min-height:76px;padding:10px 16px;gap:10px}
   <div class="hero">
     <div class="hero-left">
       <h1>LEO CLUB</h1>
-      <h2>Lead • Experience • Opportunity</h2>
+      <h2><span id="typing"></span></h2>
       <h3>Empowering Youth to Lead, Serve & Grow</h3>
       <p>We are a global youth organization developing leaders through service, friendship, and community impact. Join thousands of young changemakers making a difference locally and around the world.</p>
       <div class="hero-btns">
@@ -244,10 +74,16 @@ nav{min-height:76px;padding:10px 16px;gap:10px}
   </div>
 
   <div class="stats">
-    <div class="stat"><div style="font-size:32px">👥</div><div><h4>500+ Members</h4><p>Active Young Leaders Worldwide</p></div></div>
-    <div class="stat"><div style="font-size:32px">🎯</div><div><h4>100+ Projects</h4><p>Community Service Initiatives</p></div></div>
-    <div class="stat"><div style="font-size:32px">📍</div><div><h4>25+ Countries</h4><p>Chapters Across the Globe</p></div></div>
+    <div class="stat"><div style="font-size:32px"></div><div><h4>50+ Members</h4><p>Active Young Leaders Worldwide</p></div></div>
+    <div class="stat"><div style="font-size:32px">🎯</div><div><h4>01+ Projects</h4><p>Community Service Initiatives</p></div></div>
+    <div class="stat"><div style="font-size:32px">📍</div><div><h4> Countries</h4><p>Chapters Across the Globe</p></div></div>
   </div>
+
+
+
+  </div>
+
+
 
   <div class="why">
     <h2>Why Join Leo Club?</h2>
@@ -390,6 +226,8 @@ style="background:linear-gradient(145deg,rgba(255,215,0,0.15),rgba(255,215,0,0.0
 </div>
 
   <div class="footer">LEO CLUB • Official Homepage • In partnership with Lions Clubs International</div>
+
+  <div class="marquee"><span>DEVELOPER BY KAWEED BINUDITHA </span></div>
  
 <div id="about" class="tab" style="padding:40px"><h2>About Leo Club</h2></div>
 <div id="projects" class="tab" style="padding:40px"><h2>Projects</h2></div>
@@ -399,63 +237,7 @@ style="background:linear-gradient(145deg,rgba(255,215,0,0.15),rgba(255,215,0,0.0
 <div id="resources" class="tab" style="padding:40px"><h2>Resources</h2></div>
 <div id="contact" class="tab" style="padding:40px"><h2>Contact</h2></div>
 
-<script>
-
-function toggleMenu(){
-  const menu=document.querySelector('.menu');
-  const btn=document.querySelector('.menu-toggle');
-  const isOpen=menu.classList.toggle('open');
-  btn.setAttribute('aria-expanded',isOpen);
-  btn.textContent=isOpen?'✕':'☰';
-}
-function openTab(id,btn){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  const target=document.getElementById(id);
-  if(target) target.classList.add('active');
-  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  const menu=document.querySelector('.menu');
-  const toggle=document.querySelector('.menu-toggle');
-  if(menu) menu.classList.remove('open');
-  if(toggle){toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('.menu a').forEach(a=>{
-  a.addEventListener('click',()=> {
-    const menu=document.querySelector('.menu');
-    const toggle=document.querySelector('.menu-toggle');
-    if(menu) menu.classList.remove('open');
-    if(toggle){toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}
-  });
-});
-
-
-function openSponsor(name,badge,logo,type,amount,note){
-  document.getElementById('modalSponsorName').textContent=name;
-  document.getElementById('modalSponsorBadge').textContent=badge+' PARTNER';
-  document.getElementById('modalSponsorType').textContent=type;
-  document.getElementById('modalSponsorAmount').textContent=amount;
-  document.getElementById('modalSponsorNote').textContent=note;
-  const img=document.getElementById('modalSponsorLogo');
-  const icon=document.getElementById('modalSponsorIcon');
-  if(logo){
-    img.src=logo; img.style.display='block'; icon.style.display='none';
-  }else{
-    img.style.display='none'; icon.style.display='block';
-  }
-  document.getElementById('sponsorModal').classList.add('show');
-  document.body.style.overflow='hidden';
-}
-function closeSponsor(e){
-  if(e && e.target && e.target.id!=='sponsorModal') return;
-  document.getElementById('sponsorModal').classList.remove('show');
-  document.body.style.overflow='';
-}
-function contactSponsor(){
-  window.open('https://wa.me/94773053603?text=Hi%20Leo%20Club%2C%20I%20would%20like%20to%20discuss%20sponsorship.','_blank');
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSponsor();});
-
-</script>
+<script src="home-script.js"></script>
+<button id="topBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
 </body>
 </html>
