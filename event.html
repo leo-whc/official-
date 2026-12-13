@@ -22,7 +22,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
 </style>
 </head>
 <body>
-
+<div id="glow"></div>
 <nav>
     <div class="nav-left">
   
@@ -47,20 +47,20 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
   <!-- UPCOMING EVENT 1 -->
   <div class="event-card" style="border-left:4px solid #22C55E">
     <div class="date-box">
-      <div style="font-size:10px;font-weight:900;letter-spacing:1px"><!--month--></div>
-      <div style="font-size:28px;font-weight:900;line-height:1"><!--DATE--></div>
-      <div style="font-size:10px"><!--year--></div>
+      <div style="font-size:10px;font-weight:900;letter-spacing:1px">10<!--month--></div>
+      <div style="font-size:28px;font-weight:900;line-height:1">30<!--DATE--></div>
+      <div style="font-size:10px">2026<!--year--></div>
     </div>
     <div style="flex:1">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
-        <span style="background:rgba(34,197,94,0.15);color:#22C55E;border:1px solid rgba(34,197,94,0.3);padding:4px 10px;border-radius:100px;font-size:9px;font-weight:800">● UPCOMING</span>
-        <span style="color:#8DA2C3;font-size:11px">UPCOMING</span>
+        <span style="background:rgba(34,197,94,0.15);color:#22C55E;border:1px solid rgba(34,197,94,0.3);padding:4px 10px;border-radius:100px;font-size:9px;font-weight:800">● STRATING</span>
+        <span style="color:#8DA2C3;font-size:11px">STARTING</span>
       </div>
       <h3 style="color:#fff;margin-top:10px;font-size:18px">Selling Book Marks</h3>
       <p style="color:#8DA2C3;font-size:12px;line-height:1.6;margin-top:6px">20+ Desings</p>
       <div style="margin-top:12px;display:flex;gap:8px">
-        <button style="background:#FFD700;color:#000;padding:7px 14px;border-radius:20px;border:none;font-weight:800;font-size:11px;cursor:pointer">Buy Now →</button>
-        <button style="background:transparent;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:7px 14px;border-radius:20px;font-size:11px">Details</button>
+        <button href="event.html" style="background:#FFD700;color:#000;padding:7px 14px;border-radius:20px;border:none;font-weight:800;font-size:11px;cursor:pointer">Buy Now →</button>
+        <a href="event01.html" style="background:transparent;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:7px 14px;border-radius:20px;font-size:11px">Details</a>
       </div>
     </div>
   </div>
@@ -81,7 +81,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
       <p style="color:#8DA2C3;font-size:12px;line-height:1.6;margin-top:6px"></p>
       <div style="margin-top:12px;display:flex;gap:8px">
         <button style="background:#FFD700;color:#000;padding:7px 14px;border-radius:20px;border:none;font-weight:800;font-size:11px;cursor:pointer">Join Run →</button>
-        <button style="background:transparent;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:7px 14px;border-radius:20px;font-size:11px">Route Map</button>
+        <a href="" style="background:transparent;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:7px 14px;border-radius:20px;font-size:11px">Route Map</a>
       </div>
     </div>
   </div>
@@ -113,6 +113,13 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
 
 <script>
 function goHome(){ window.location.href="index.html"; }
+var glow = document.getElementById('glow');
+  if(glow){
+    document.addEventListener('mousemove', function(e){
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  }
 </script>
 
 </body>
