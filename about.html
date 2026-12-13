@@ -20,7 +20,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
 </style>
 </head>
 <body>
-
+<div id="glow"></div>
 <!-- NAV WITH BACK TO HOME -->
 <nav>
     <div class="nav-left">
@@ -74,6 +74,13 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
 </div>
 
 <script>
+  var glow = document.getElementById('glow');
+  if(glow){
+    document.addEventListener('mousemove', function(e){
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  }
 // BACK TO HOME FUNCTION - 3 VIDHIYA
 function goHome(){
   // 1. Agar main index.html eke tab ekak nam
@@ -94,5 +101,79 @@ function goHome(){
 }
 </script>
 
+<!-- ===== WOW EFFECTS START ===== -->
+<style>
+body{overflow-x:hidden}
+#glow{position:fixed;width:380px;height:380px;left:-500px;top:0;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,215,0,.16),transparent 65%);pointer-events:none;z-index:97}
+#w-stars{position:fixed;inset:0;pointer-events:none;z-index:98;opacity:.45}
+#w-intro{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:#0A1931;color:#FFD700;font:900 clamp(32px,8vw,72px) 'Playfair Display',serif;pointer-events:none}
+.w-ch{display:inline-block;white-space:pre;background:linear-gradient(100deg,#FFD700 30%,#fff 50%,#FFA500 70%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:w-shine 3s linear infinite}
+@keyframes w-shine{from{background-position:150% 0}to{background-position:-150% 0}}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.w-main{border:2px solid transparent!important;background:linear-gradient(#10213f,#10213f) padding-box,conic-gradient(from var(--a),#FFD700,transparent 30%,#C9A86A 50%,transparent 80%,#FFD700) border-box!important;animation:w-turn 4s linear infinite}
+@keyframes w-turn{to{--a:360deg}}
+.w-logo{animation:w-coin 6s ease-in-out infinite}
+@keyframes w-coin{0%,100%{transform:perspective(600px) rotateY(-30deg) translateY(0);box-shadow:0 0 18px rgba(255,215,0,.35)}50%{transform:perspective(600px) rotateY(30deg) translateY(-14px);box-shadow:0 0 50px rgba(255,215,0,.8)}}
+.w-card{transition:transform .2s,box-shadow .3s}
+.w-card:hover{box-shadow:0 18px 40px rgba(255,215,0,.3)}
+.w-card>div:first-child{display:inline-block;animation:w-spin 4s ease-in-out infinite}
+@keyframes w-spin{0%,60%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+button{transition:scale .25s,box-shadow .25s}button:hover{scale:1.07;box-shadow:0 0 22px rgba(255,215,0,.55)}
+@media(prefers-reduced-motion:reduce){.w-ch,.w-main,.w-logo,.w-card>div:first-child{animation:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ease='cubic-bezier(.2,.8,.2,1)';
+  // intro curtain
+  var intro=document.createElement('div'); intro.id='w-intro'; intro.textContent='LEO CLUB'; document.body.appendChild(intro);
+  intro.animate([{clipPath:'circle(150% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)'}],{duration:800,delay:700,easing:'ease-in-out',fill:'forwards'}).onfinish=function(){intro.remove();};
+  // title akuru 3D widiyata wetena eka
+  var h=document.querySelector('h1'), text=h.textContent; h.textContent=''; h.setAttribute('aria-label',text);
+  Array.from(text).forEach(function(ch,i){
+    var s=document.createElement('span'); s.className='w-ch'; s.textContent=ch; h.appendChild(s);
+    s.animate([{opacity:0,transform:'perspective(500px) translateY(-70px) rotateX(-90deg)'},{opacity:1,transform:'none'}],{duration:800,delay:1100+i*70,easing:ease,fill:'backwards'});
+  });
+  var logo=document.querySelector('img[src="hero_logo.png"]'); logo.classList.add('w-logo');
+  var main=logo.parentNode.parentNode; main.classList.add('w-main');
+  var cards=Array.from(main.nextElementSibling.children);
+  cards.forEach(function(c){
+    c.classList.add('w-card');
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(600px) rotateY('+x*22+'deg) rotateX('+(-y*22)+'deg) scale(1.05)';
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform='';});
+  });
+  // scroll reveal (3D flip)
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var i=Math.max(cards.indexOf(en.target),0);
+      en.target.animate([{opacity:0,transform:'perspective(900px) rotateX(55deg) translateY(80px) scale(.85)'},{opacity:1,transform:'none'}],{duration:1000,delay:i*180,easing:ease,fill:'backwards'});
+      io.unobserve(en.target);
+    });
+  },{threshold:.15});
+  [main,main.nextElementSibling.nextElementSibling].concat(cards).forEach(function(el){io.observe(el);});
+  // tharu + lines (constellation)
+  var cv=document.createElement('canvas'); cv.id='w-stars'; document.body.appendChild(cv);
+  var g=cv.getContext('2d'), m={x:-999,y:-999}, d=[];
+  function size(){cv.width=innerWidth;cv.height=innerHeight;} size(); addEventListener('resize',size);
+  for(var i=0;i<(innerWidth<700?30:65);i++) d.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,a:(Math.random()-.5)*.5,b:(Math.random()-.5)*.5});
+  addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY;});
+  function line(p,q,max){var k=Math.hypot(p.x-q.x,p.y-q.y); if(k<max){g.globalAlpha=1-k/max; g.beginPath(); g.moveTo(p.x,p.y); g.lineTo(q.x,q.y); g.stroke();}}
+  (function draw(){
+    g.clearRect(0,0,cv.width,cv.height); g.fillStyle=g.strokeStyle='#FFD700';
+    d.forEach(function(p,i){
+      p.x=(p.x+p.a+cv.width)%cv.width; p.y=(p.y+p.b+cv.height)%cv.height;
+      g.globalAlpha=.8; g.beginPath(); g.arc(p.x,p.y,1.8,0,7); g.fill();
+      for(var j=i+1;j<d.length;j++) line(p,d[j],110);
+      line(p,m,170);
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
+<!-- ===== WOW EFFECTS END ===== -->
 </body>
 </html>
