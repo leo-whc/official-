@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Details - LEO CLUB OF WHC</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0B0B0F;color:#EDEDEF;overflow-x:hidden}
+img{width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);color:#fff}
+.topbar b span{color:#FFD700}
+.topbar a{color:#fff;font-size:13px;font-weight:700;background:rgba(255,255,255,.12);padding:8px 16px;border-radius:50px}
+.hero{position:relative;height:90vh;overflow:hidden;background:#000}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,.2) 55%,rgba(0,0,0,.35));display:flex;flex-direction:column;justify-content:flex-end;padding:30px 20px 35px}
+.badge{background:#FFD700;color:#000;padding:7px 16px;border-radius:50px;font-weight:900;font-size:12px;width:fit-content}
+.hero h1{font-size:48px;line-height:1.05;margin:14px 0 8px;font-family:Georgia,serif;color:#fff}
+.hero p{color:#ccc;font-size:15px;line-height:1.5;max-width:550px}
+.hero-date{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.hero-date span{background:rgba(255,255,255,.15);backdrop-filter:blur(8px);padding:8px 14px;border-radius:50px;font-size:12px;font-weight:700;color:#fff}
+.wrap{max-width:720px;margin:0 auto;padding:30px 20px 40px}
+h2{font-size:26px;margin:38px 0 14px;color:#fff} h2 span{color:#FFD700}
+.p{color:#A1A1AA;line-height:1.9;font-size:15px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.info{background:#1A1A22;border:1px solid #2A2A35;padding:16px;border-radius:16px}
+.info small{color:#888;font-size:11px;letter-spacing:1px} .info b{display:block;margin-top:4px;color:#fff}
+.info.full{grid-column:1/-1;background:#FFD700;color:#000;text-align:center} .info.full b{color:#000;font-size:20px} .info.full small{color:#333}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.gallery img{height:180px;object-fit:cover;border-radius:18px;cursor:pointer;border:1px solid #2A2A35}
+.gallery img.big{grid-column:1/-1;height:280px}
+.timeline{margin:18px 0 10px;border-left:3px solid #FFD700;padding-left:20px;display:flex;flex-direction:column;gap:22px}
+.t-item{position:relative} .t-item::before{content:"";position:absolute;left:-29px;top:2px;width:15px;height:15px;background:#FFD700;border-radius:50%;border:3px solid #0B0B0F;box-shadow:0 0 0 2px #FFD700}
+.t-item b{color:#fff} .t-item p{color:#A1A1AA;font-size:14px;line-height:1.6;margin-top:3px}
+
+/* ===== SPONSORS ===== */
+.sponsor-card{background:#1A1A22;border:1px solid #2A2A35;padding:14px;border-radius:16px;margin-bottom:10px;display:flex;gap:14px;align-items:center}
+.sponsor-logo{width:58px;height:58px;object-fit:contain;border-radius:12px;background:#fff;flex-shrink:0;padding:5px}
+.sponsor-card b{font-size:15px;color:#fff} .sponsor-card small{color:#888;font-size:12px;display:block;margin-top:2px}
+
+/* ===== TEAM / WHO DID IT ===== */
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.team-card{background:#1A1A22;border:1px solid #2A2A35;border-radius:18px;padding:18px;text-align:center}
+.team-card img{width:80px;height:80px;object-fit:cover;border-radius:50%;margin:0 auto 10px;border:3px solid #FFD700}
+.team-card b{display:block;color:#fff;font-size:15px} .team-card span{color:#FFD700;font-size:12px;font-weight:900;letter-spacing:1px} .team-card small{color:#888;font-size:12px;display:block;margin-top:4px}
+
+.quote{background:#FFD700;color:#000;padding:28px;border-radius:22px;text-align:center;margin:28px 0}
+.quote p{font-family:Georgia,serif;font-size:21px;line-height:1.5;font-weight:700} .quote span{font-size:12px;letter-spacing:2px;display:block;margin-top:12px}
+.next-box{text-align:center;margin:30px 0;background:#1A1A22;border:1px solid #2A2A35;padding:28px;border-radius:22px}
+.next-box a{display:inline-block;margin-top:14px;background:#FFD700;color:#000;padding:14px 30px;border-radius:50px;font-weight:900}
+.share-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#121218;border-top:1px solid #2A2A35;padding:12px 16px;display:flex;gap:10px;align-items:center}
+.share-bar .left{flex:1} .share-bar .left b{color:#fff} .share-bar .left small{color:#888;font-size:11px;display:block}
+.btn-wa{flex:1;background:#25D366;color:#fff;border:none;padding:14px;border-radius:50px;font-weight:900;font-size:14px;cursor:pointer}
+.btn-copy{background:#fff;color:#000;border:none;padding:14px 18px;border-radius:50px;font-weight:900;cursor:pointer}
+.space{height:95px}
+@media(max-width:600px){.hero h1{font-size:38px}.gallery img{height:150px}.gallery img.big{height:220px}.team-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><b>LEO CLUB <span>OF WHC</span></b><a href="project.html">← All Projects</a></div>
+
+<section class="hero">
+  <img id="heroImg" src="" alt="Project Photo">
+  <div class="hero-overlay">
+    <div class="badge" id="heroBadge">📚 OUR PROJECT</div>
+    <h1 id="heroTitle"></h1>
+    <p id="heroShort"></p>
+    <div class="hero-date"><span id="heroDate"></span><span id="heroPlace"></span><span id="heroTime"></span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>About This <span>Project</span></h2>
+  <p class="p" id="aboutText"></p>
+
+  <div class="info-grid">
+    <div class="info"><small>📅 DATE</small><b id="infoDate"></b></div>
+    <div class="info"><small>⏰ TIME</small><b id="infoTime"></b></div>
+    <div class="info"><small>📍 PLACE</small><b id="infoPlace"></b></div>
+    <div class="info"><small>👥 JOINED</small><b id="infoJoined"></b></div>
+    <div class="info full"><small>HELPED / IMPACT</small><b id="infoHelped"></b></div>
+  </div>
+
+  <h2>Photo <span>Gallery 📸</span></h2>
+  <p class="p">Click a photo to view in full.</p>
+  <div class="gallery" id="gallery"></div>
+
+  <h2>How The Day <span>Went</span></h2>
+  <div class="timeline" id="timeline"></div>
+
+  <h2>Our <span>Supporters 🤝</span></h2>
+  <p class="p">Thank you to everyone who supported this project.</p>
+  <div id="sponsors"></div>
+
+  <h2>Who Did <span>This Project?</span></h2>
+  <p class="p">This project was organized and completed by these members.</p>
+  <div class="team-grid" id="teamGrid"></div>
+
+  <div class="quote"><p id="quoteText"></p><span>- LEO CLUB OF WHC -</span></div>
+
+  <div class="next-box">
+    <p style="color:#888;font-size:13px;">NEXT PROJECT</p>
+    <h2 id="nextTitle" style="margin:8px 0;"></h2>
+    <p class="p" id="nextSub" style="text-align:center;"></p>
+    <a id="nextLink" href="#">View Next Project ➜</a>
+  </div>
+</div>
+
+<div class="space"></div>
+<div class="share-bar">
+  <div class="left"><b id="shareTitle"></b><small id="shareSub"></small></div>
+  <button class="btn-wa" onclick="shareWA()">WhatsApp Share ↗</button>
+  <button class="btn-copy" onclick="copyLink()">Copy</button>
+</div>
+
+<script>
+// 👇 METHANA WITHARAI MARU KARAPAN - HAMA PROJECT EKAKATAMA MEKA WITARAI
+const EVENT = {
+  title: "Bookmark Sale",
+  emoji: "📚",
+  short: "We sold books to raise funds to help 200+ students.",
+  date: "30 Oct 2026",
+  time: "9.00 AM - 1.00 PM",
+  place: " School ",
+  joined: "ALl Leos",
+  helped: "20+ Students ❤️",
+  about: "This Book Sale was organized by LEO Club of WHC to raise funds for students who cannot afford school books. We collected over 500 books from donors, and sold them at a very low price. All the money collected was used to buy new books, stationery and school bags for 200+ students.",
+  quote: "\"A book sold is a future built.\"",
+  siteLink: "",
+  photos: ["poject photo/Beautiful Bookmarks for Every Reader.png","poject photo/bookmark09.png","poject photo/bookmark04.png","poject photo/bookmark 10.png"],
+  timeline: [
+    { time: "9.00 AM - Opening", desc: "Book Sale started. All books displayed on tables." },
+    { time: "10.00 AM - Sales", desc: "More than 300 books sold in first 2 hours." },
+    { time: "1.00 PM - Counting", desc: "We counted the funds collected from the sale." },
+    { time: "3.00 PM - Closing", desc: "Event closed. Funds handed over for student help." }
+  ],
+  // 👇 SPONSORS - Logo photo eka danna
+  sponsors: [
+    { name: "WHC School", logo: "hero_logo.png", desc: "Venue & Support" },
+    { name: " KAVIYA", logo: "Kaviya Camera Lens Logo.png", desc: "Graphic desing" },
+    { name: "Old Boys Association", logo: "sponsor3.jpg", desc: "Financial Support" }
+  ],
+  // 👇 WHO DID IT - Team eka, English walin
+  team: [
+    { name: "Leo VIdath Nethmika", role: "PROJECT CHAIRPERSON", photo: "Excophoto/WhatsApp Image 2026-10-06 at 12.11.31 AM.jpeg", task: "Led the full project" },
+    { name: "Leo Videw Dintharu", role: "TREASURER", photo: "Excophoto/WhatsApp Image 2026-10-06 at 12.08.43 AM.jpeg", task: "Handled funds" },
+    { name: "Leo Nethasha Sandamini", role: "PROJECT DERRECTER ", photo: "Excophoto/WhatsApp Image 2026-10-15 at 01.28.35.jpeg", task: "Coordination & Reports" },
+    { name: "Leo Kaweed Binuditha", role: "MEADIA DERECTER", photo: "Kaviya Camera Lens Logo.png", task: "Desingner" }
+  ],
+  next: { title: "Tree Planting 🌱", sub: "22 Feb 2026 • Anuradhapura", link: "project02.html" }
+};
+// EKEN YATA MOKUTH MARU KARANNA EPA
+document.getElementById('heroImg').src = EVENT.photos[0];
+document.getElementById('heroBadge').textContent = EVENT.emoji + " OUR PROJECT";
+document.getElementById('heroTitle').textContent = EVENT.title;
+document.getElementById('heroShort').textContent = EVENT.short;
+document.getElementById('heroDate').textContent = "📅 " + EVENT.date;
+document.getElementById('heroPlace').textContent = "📍 " + EVENT.place;
+document.getElementById('heroTime').textContent = "⏰ " + EVENT.time;
+document.getElementById('aboutText').textContent = EVENT.about;
+document.getElementById('infoDate').textContent = EVENT.date;
+document.getElementById('infoTime').textContent = EVENT.time;
+document.getElementById('infoPlace').textContent = EVENT.place;
+document.getElementById('infoJoined').textContent = EVENT.joined;
+document.getElementById('infoHelped').textContent = EVENT.helped;
+document.getElementById('quoteText').textContent = EVENT.quote;
+document.getElementById('shareTitle').textContent = EVENT.title + " " + EVENT.emoji;
+document.getElementById('shareSub').textContent = EVENT.date + " • " + EVENT.place;
+document.getElementById('nextTitle').textContent = EVENT.next.title;
+document.getElementById('nextSub').textContent = EVENT.next.sub;
+document.getElementById('nextLink').href = EVENT.next.link;
+
+var gal = document.getElementById('gallery');
+EVENT.photos.slice(1).forEach(function(src, i){
+  var img = document.createElement('img');
+  img.src = src;
+  if(i === EVENT.photos.slice(1).length - 1) img.className = 'big';
+  img.addEventListener('click', function(){ window.open(src, '_blank'); });
+  gal.appendChild(img);
+});
+var tl = document.getElementById('timeline');
+EVENT.timeline.forEach(function(t){
+  var d = document.createElement('div'); d.className = 't-item';
+  d.innerHTML = '<b>'+t.time+'</b><p>'+t.desc+'</p>'; tl.appendChild(d);
+});
+var sBox = document.getElementById('sponsors');
+EVENT.sponsors.forEach(function(s){
+  var d = document.createElement('div'); d.className = 'sponsor-card';
+  d.innerHTML = '<img class="sponsor-logo" src="'+s.logo+'"><div><b>'+s.name+'</b><small>'+s.desc+'</small></div>';
+  sBox.appendChild(d);
+});
+var tBox = document.getElementById('teamGrid');
+EVENT.team.forEach(function(m){
+  var d = document.createElement('div'); d.className = 'team-card';
+  d.innerHTML = '<img src="'+m.photo+'" onerror="this.src=\'https://i.pravatar.cc/150?img=12\'"><b>'+m.name+'</b><span>'+m.role+'</span><small>'+m.task+'</small>';
+  tBox.appendChild(d);
+});
+function getLink(){ return EVENT.siteLink ? EVENT.siteLink : window.location.href; }
+function shareWA(){
+  var msg = "🦁 *LEO CLUB OF WHC* 🦁\n\n" + EVENT.emoji + " *" + EVENT.title.toUpperCase() + " - OUR PROJECT*\n━━━━━━━━━━━━━━━\n📅 *Date:* " + EVENT.date + "\n⏰ *Time:* " + EVENT.time + "\n📍 *Place:* " + EVENT.place + "\n👥 *Helped:* " + EVENT.helped + "\n━━━━━━━━━━━━━━━\n\n" + EVENT.short + "\n\n" + EVENT.quote + "\n\n📸 *Photos + Full Details:*\n" + getLink() + "\n\nJoin Our Family 👉 LEO CLUB OF WHC\nLeadership • Experience • Opportunity";
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+}
+function copyLink(){
+  var link = getLink();
+  if(navigator.clipboard){ navigator.clipboard.writeText(link).then(function(){ alert("Link copied! ✅\n" + link); }); }
+  else { prompt("Copy:", link); }
+}
+</script>
+</body>
+</html>

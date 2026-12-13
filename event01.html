@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Event - LEO CLUB OF WHC</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000000;overflow-x:hidden;color:#111}
+img{width:100%;display:block}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);color:#fff}
+.topbar b span{color:#FFD700}
+.topbar a{color:#fff;font-size:13px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.15);padding:8px 16px;border-radius:50px}
+.hero{position:relative;height:92vh;overflow:hidden;background:#000}
+.hero img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.2) 50%,rgba(0,0,0,.3));display:flex;flex-direction:column;justify-content:flex-end;padding:30px 20px 35px;color:#fff}
+.badge{background:#FFD700;color:#000;padding:7px 16px;border-radius:50px;font-weight:900;font-size:12px;width:fit-content}
+.hero h1{font-size:48px;line-height:1.05;margin:14px 0 8px;font-family:Georgia,serif}
+.hero p{color:#ddd;font-size:15px;line-height:1.5;max-width:520px}
+.hero-date{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.hero-date span{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);padding:8px 14px;border-radius:50px;font-size:12px;font-weight:700}
+.reveal{opacity:0;filter:blur(18px);transform:translateY(50px) scale(.94);transition:opacity .9s ease,filter .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.show{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+.wrap{max-width:700px;margin:0 auto;padding:30px 20px 40px}
+h2{font-size:26px;margin:35px 0 12px;color:rgb(255, 0, 0)} h2 span{color:#e0f006}    
+.p{color:#ffffff;line-height:1.9;font-size:15px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.info{background:#ffffff;padding:16px;border-radius:16px}
+.info small{color:#04153a;font-size:11px;letter-spacing:1px} .info b{display:block;margin-top:4px}
+.info.full{grid-column:1/-1;background:#ffffff;color:#fff;text-align:center} .info.full b{color:#FFD700;font-size:20px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.gallery img{height:180px;object-fit:cover;border-radius:18px;cursor:pointer}
+.gallery img.big{grid-column:1/-1;height:280px}
+.timeline{margin:18px 0 10px;border-left:3px solid #FFD700;padding-left:20px;display:flex;flex-direction:column;gap:22px}
+.t-item{position:relative} .t-item::before{content:"";position:absolute;left:-29px;top:2px;width:15px;height:15px;background:#FFD700;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #FFD700}
+.t-item p{color:#f1eded;font-size:14px;line-height:1.6;margin-top:3px}
+.t-item b{color: #ff0000;}
+.quote{background:#1a1919;color:#fff;padding:28px;border-radius:22px;text-align:center;margin:25px 0}
+.quote p{font-family:Georgia,serif;font-size:20px;line-height:1.5} .quote span{color:#FFD700;font-size:12px;letter-spacing:2px;display:block;margin-top:12px}
+.share-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;box-shadow:0 -5px 25px rgba(0,0,0,.12);padding:12px 16px;display:flex;gap:10px;align-items:center}
+.share-bar .left{flex:1} .share-bar .left small{color:#888;font-size:11px;display:block}
+.btn-wa{flex:1;background:#25D366;color:#fff;border:none;padding:14px;border-radius:50px;font-weight:900;font-size:14px;cursor:pointer}
+.btn-copy{background:#000;color:#fff;border:none;padding:14px 18px;border-radius:50px;font-weight:900;cursor:pointer}
+.space{height:90px}
+@media(max-width:600px){.hero h1{font-size:38px}.gallery img{height:150px}.gallery img.big{height:220px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><b>LEO CLUB <span>OF WHC</span></b><a href="index.html">← Home</a></div>
+
+<section class="hero">
+  <img id="heroImg" src="" alt="Event Photo">
+  <div class="hero-overlay">
+    <div class="badge" id="heroBadge">📚 OUR EVENT</div>
+    <h1 id="heroTitle">Event Name</h1>
+    <p id="heroShort">Short description</p>
+    <div class="hero-date"><span id="heroDate">📅 Date</span><span id="heroPlace">📍 Place</span><span id="heroTime">⏰ Time</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="reveal"><h2>Event  <span>Gana</span></h2><p class="p" id="aboutText"></p></div>
+  <div class="info-grid reveal">
+    <div class="info"><small>📅 DATE</small><b id="infoDate"></b></div>
+    <div class="info"><small>⏰ TIME</small><b id="infoTime"></b></div>
+    <div class="info"><small>📍 PLACE</small><b id="infoPlace"></b></div>
+    <div class="info"><small>👥 JOINED</small><b id="infoJoined"></b></div>
+    <div class="info full"><small>HELPED</small><b id="infoHelped"></b></div>
+  </div>
+  <div class="reveal"><h2>Photo <span>Gallery 📸</span></h2><p class="p"></p><hr></div>
+  <div class="gallery reveal" id="gallery"></div>
+  <div class="reveal"><h2>Dawasa <span>Giya Widiya</span></h2><div class="timeline" id="timeline"><hr></div></div>
+  <div class="quote reveal"><p id="quoteText"></p><span>- LEO CLUB OF WHC -</span></div>
+</div>
+<div class="space"></div>
+<div class="share-bar">
+  <div class="left"><b id="shareTitle">Event</b><small id="shareSub">Date • Place</small></div>
+  <button class="btn-wa" onclick="shareWA()">WhatsApp Share ↗</button>
+  <button class="btn-copy" onclick="copyLink()">Copy</button>
+</div>
+
+<script>
+// ============================================================
+// 👇👇👇 METHANA WITHARAI MARU KARAPAN - ONAMA EVENT EKAKATA
+// ============================================================
+const EVENT = {
+  title: "Bookmark sell", // Event eke nama
+  emoji: "📚", // Event eke emoji eka
+  short: "All the students are sell bookmarks",
+  date: "30 Oct 2026",
+  time: "9.00 AM - 12.00 PM",
+  place: "WHC School",
+  joined: "10+ Leos",
+  helped: "24+ Students ❤️",
+  about: "",//methna short visthara ya dhanne
+  quote: "\"Pothak dunna kiyanne, jeewithayak haduwa wage.\"",
+  whatsapp: "94741600328", // 👈 OYAGE WHATSAPP NUMBER EKA - 94 + number, 0 nathuwa
+  siteLink: "", // 👈 Site eka publish karama mekata link eka danna, nathnam auto gannawa. Ex: "https://leowhc.netlify.app/event.html"
+  photos: ["poject photo/Beautiful Bookmarks for Every Reader.png","poject photo/bookmark 10.png","poject photo/bookmark04.png","poject photo/bookmark 28.png"], // Photo tika me folder ekema danna
+  timeline: [
+    { time: " Plan to Projecct", desc: "Hamoma ekathu wela event eka plan kara." },
+    { time: "Desing", desc: "Graphic Designer = Kaweed Binuditha <br> Co-desingner = Videw Dintharu <br> Main supporter = Nethasha sandamini" },
+    { time: "Sell", desc: "All The LEO Ex Co 2026/27" },
+    { time: "Contiune", desc: "" }
+  ]
+  
+};
+// ============================================================
+// EKEN YATA MOKUTH MARU KARANNA EPA - OKKOMA AUTO WENNE MEKEN
+// ============================================================
+
+document.getElementById('pageTitle').textContent = EVENT.title + " - LEO CLUB OF WHC";
+document.getElementById('heroImg').src = EVENT.photos[0];
+document.getElementById('heroBadge').textContent = EVENT.emoji + " OUR EVENT";
+document.getElementById('heroTitle').textContent = EVENT.title;
+document.getElementById('heroShort').textContent = EVENT.short;
+document.getElementById('heroDate').textContent = "📅 " + EVENT.date;
+document.getElementById('heroPlace').textContent = "📍 " + EVENT.place;
+document.getElementById('heroTime').textContent = "⏰ " + EVENT.time;
+document.getElementById('aboutText').textContent = EVENT.about;
+document.getElementById('infoDate').textContent = EVENT.date;
+document.getElementById('infoTime').textContent = EVENT.time;
+document.getElementById('infoPlace').textContent = EVENT.place;
+document.getElementById('infoJoined').textContent = EVENT.joined;
+document.getElementById('infoHelped').textContent = EVENT.helped;
+document.getElementById('quoteText').textContent = EVENT.quote;
+document.getElementById('shareTitle').textContent = EVENT.title + " " + EVENT.emoji;
+document.getElementById('shareSub').textContent = EVENT.date + " • " + EVENT.place + " • " + EVENT.helped;
+
+// Gallery auto hadanawa
+var gal = document.getElementById('gallery');
+EVENT.photos.slice(1).forEach(function(src, i){
+  var img = document.createElement('img');
+  img.src = src;
+  if(i === EVENT.photos.slice(1).length - 1) img.className = 'big';
+  img.addEventListener('click', function(){ window.open(src, '_blank'); });
+  gal.appendChild(img);
+});
+// Timeline auto
+var tl = document.getElementById('timeline');
+EVENT.timeline.forEach(function(t){
+  var d = document.createElement('div'); d.className = 't-item';
+  d.innerHTML = '<b>'+t.time+'</b><p>'+t.desc+'</p>'; tl.appendChild(d);
+});
+
+// SCROLL EFFECT
+var heroImg = document.getElementById('heroImg');
+window.addEventListener('scroll', function(){
+  var y = window.scrollY;
+  if(y < 700) heroImg.style.transform = 'scale(' + (1.1 + y*0.0003) + ') translateY(' + (y*0.25) + 'px)';
+}, {passive:true});
+var items = document.querySelectorAll('.reveal');
+var obs = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('show'); }); }, {threshold:0.12});
+items.forEach(function(el){ obs.observe(el); });
+
+// WHATSAPP SHARE - Oya maru karapu dewalinma auto hadenawa
+function getLink(){ return EVENT.siteLink ? EVENT.siteLink : window.location.href; }
+function shareWA(){
+  var msg = "🦁 *LEO CLUB OF WHC* 🦁\n\n" +
+  EVENT.emoji + " *" + EVENT.title.toUpperCase() + " - OUR EVENT*\n" +
+  "━━━━━━━━━━━━━━━\n" +
+  "📅 *Date:* " + EVENT.date + "\n" +
+  "⏰ *Time:* " + EVENT.time + "\n" +
+  "📍 *Place:* " + EVENT.place + "\n" +
+  "👥 *Helped:* " + EVENT.helped + "\n" +
+  "━━━━━━━━━━━━━━━\n\n" +
+  EVENT.short + "\n\n" +
+  EVENT.quote + "\n\n" +
+  "📸 *Photos + Full Details balanna:*\n" + getLink() + "\n\n" +
+  "Join Our Family 👉 LEO CLUB OF WHC\n" +
+  "Leadership • Experience • Opportunity";
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+}
+function copyLink(){
+  var link = getLink();
+  if(navigator.clipboard){ navigator.clipboard.writeText(link).then(function(){ alert("Link eka copy una! ✅\n" + link); }); }
+  else { prompt("Copy karanna:", link); }
+}
+</script>
+</body>
+</html>
