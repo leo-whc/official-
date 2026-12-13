@@ -112,5 +112,59 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
 
 
 <script>function goHome(){window.location.href="index.html";}</script>
+<!-- ===== SUPER ANIMATIONS START ===== -->
+<style>
+body{overflow-x:hidden}
+h1{background:linear-gradient(100deg,#E6C875 30%,#fff 50%,#FFA500 70%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:m-shine 3.5s linear infinite}
+@keyframes m-shine{from{background-position:150% 0}to{background-position:-150% 0}}
+.card{transition:transform .2s,box-shadow .3s}
+.card:hover{box-shadow:0 20px 45px rgba(255,215,0,.3)!important}
+.card::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);transform:skewX(-20deg);pointer-events:none}
+.card:hover::after{left:130%;transition:left .8s}
+.m-gold{animation:m-glow 2.5s ease-in-out infinite}
+@keyframes m-glow{50%{box-shadow:0 0 60px rgba(255,215,0,.6)}}
+.m-icon{animation:m-spin 4s ease-in-out infinite}
+@keyframes m-spin{0%,60%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.m-star{position:fixed;bottom:-30px;pointer-events:none;z-index:98;opacity:0;animation:m-rise linear infinite}
+@keyframes m-rise{15%,80%{opacity:.35}to{transform:translateY(-110vh) rotate(360deg)}}
+button{transition:scale .25s,box-shadow .25s}button:hover{scale:1.05}
+@media(max-width:700px){.m-gold{transform:none!important}}
+@media(prefers-reduced-motion:reduce){h1,.m-gold,.m-icon{animation:none}.m-star{display:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ease='cubic-bezier(.2,.8,.2,1)';
+  var grids=document.querySelectorAll('div[style*="display:grid"]');
+  var perks=Array.from(grids[0].children), plans=Array.from(grids[1].children);
+  plans[1].classList.add('m-gold');
+  perks.forEach(function(p){ p.firstElementChild.classList.add('m-icon'); });
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el=en.target, i=Math.max(perks.indexOf(el),plans.indexOf(el));
+      var end=el.style.transform||'none';
+      el.animate([{opacity:0,transform:'perspective(1000px) rotateY(-80deg) translateY(70px) scale(.8)'},{opacity:1,transform:end}],{duration:1100,delay:i*170,easing:ease,fill:'backwards'});
+      el.querySelectorAll('li').forEach(function(li,n){ li.animate([{opacity:0,translate:'-30px 0'},{opacity:1,translate:'0 0'}],{duration:500,delay:700+i*170+n*110,easing:ease,fill:'backwards'}); });
+      io.unobserve(el);
+    });
+  },{threshold:.2});
+  perks.concat(plans).forEach(function(el){io.observe(el);});
+  perks.concat(plans).forEach(function(c){
+    var base=c.style.transform;
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(800px) rotateY('+x*14+'deg) rotateX('+(-y*14)+'deg) scale(1.04)';
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform=base;});
+  });
+  for(var i=0;i<12;i++){
+    var s=document.createElement('span'); s.className='m-star'; s.textContent=['','','',''][i%4];
+    s.style.left=(i*8+3)+'%'; s.style.fontSize=(14+Math.random()*16)+'px';
+    s.style.animationDuration=(10+Math.random()*9)+'s'; s.style.animationDelay=(Math.random()*8)+'s'; document.body.appendChild(s);
+  }
+})();
+</script>
+<!-- ===== SUPER ANIMATIONS END ===== -->
 </body>
 </html>
