@@ -3,98 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premium Lucky Draw - Check Your Win</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<title>Our Projects - LEO CLUB OF WHC</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}
-body{
-  min-height:100vh;
-  background: radial-gradient(circle at top, #2c2c2c, #0a0a0a);
-  display:flex;align-items:center;justify-content:center;
-  padding:20px;
-}
-.card{
-  width:100%;max-width:400px;
-  background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
-  backdrop-filter: blur(20px);
-  border:1px solid rgba(255,215,0,0.2);
-  border-radius:24px;
-  padding:30px;
-  text-align:center;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,215,0,0.08);
-}
-.badge{
-  display:inline-block;
-  background: linear-gradient(90deg, #FFD700, #FFA500);
-  color:#000;font-size:11px;font-weight:700;
-  padding:6px 14px;border-radius:100px;
-  letter-spacing:2px;margin-bottom:15px;
-}
-h1{color:#fff;font-size:26px;font-weight:700;margin-bottom:8px}
-p.sub{color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:25px}
-.input-box{
-  background:rgba(0,0,0,0.4);
-  border:1.5px solid rgba(255,255,255,0.1);
-  border-radius:14px;
-  padding:16px;
-  width:100%;
-  color:#FFD700;
-  font-size:22px;letter-spacing:6px;
-  text-align:center;outline:none;
-  transition:0.3s;
-}
-.input-box:focus{border-color:#FFD700;box-shadow:0 0 20px rgba(255,215,0,0.2)}
-.btn{
-  width:100%;margin-top:18px;
-  background: linear-gradient(90deg, #FFD700, #FFB700);
-  color:#000;border:none;
-  padding:16px;border-radius:14px;
-  font-size:15px;font-weight:700;
-  letter-spacing:1px;cursor:pointer;
-  transition:0.3s;
-}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,215,0,0.3)}
-.result{margin-top:22px;padding:16px;border-radius:12px;display:none;font-size:14px;font-weight:500}
-.result.win{display:block;background:rgba(0,255,100,0.1);border:1px solid rgba(0,255,100,0.3);color:#00ff88}
-.result.lose{display:block;background:rgba(255,50,50,0.08);border:1px solid rgba(255,50,50,0.2);color:#ff6b6b}
-.small{color:rgba(255,255,255,0.3);font-size:10px;margin-top:20px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#01001d;color:#111;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* ===== TOP BAR ===== */
+.topbar{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#020202;box-shadow:0 2px 15px rgba(0,0,0,.06)}
+.topbar b{font-size:17px} .topbar b span{color:#D4A017}
+.topbar a{background:#ffffff;color:#000000;padding:9px 18px;border-radius:50px;font-size:13px;font-weight:900}
+
+/* ===== HEADER ===== */
+.header{text-align:center;padding:45px 20px 10px}
+.header .badge{background:#FFD700;padding:8px 18px;border-radius:50px;font-weight:900;font-size:12px;display:inline-block}
+.header h1{font-size:42px;margin:16px 0 8px;font-family:Georgia,serif}
+.header h1 span{color:#D4A017}
+.header p{color:#fbfbfc;max-width:550px;margin:0 auto;line-height:1.6}
+
+/* ===== FILTER ===== */
+.filter{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:25px 0 5px;padding:0 20px}
+.filter button{border:2px solid #ddd;background:#f7f2f2;padding:10px 20px;border-radius:50px;font-weight:900;cursor:pointer;font-size:13px}
+.filter button.active{background:#000000;color:#fff;border-color:#000000}
+
+/* ===== GRID ===== */
+.grid{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#b1aeae;border-radius:24px;overflow:hidden;box-shadow:0 8px 25px rgba(0,0,0,.07);transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 45px rgba(0,0,0,.14)}
+.card-img{height:190px;position:relative;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .card-img img{transform:scale(1.08)}
+.card-img .date{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);color:#fff;padding:7px 13px;border-radius:50px;font-size:11px;font-weight:700}
+.card-img .cat{position:absolute;top:12px;right:12px;background:#FFD700;color:#000;padding:7px 12px;border-radius:50px;font-size:11px;font-weight:900}
+.card-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:20px;margin-bottom:6px}
+.card-body p{color:#666;font-size:13px;line-height:1.6;flex:1}
+.meta{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.meta span{background:#FFF8DC;padding:7px 11px;border-radius:50px;font-size:11px;font-weight:700}
+.btn-details{display:block;text-align:center;background:#000;color:#fff;padding:13px;border-radius:50px;font-weight:900;font-size:14px;transition:.3s;margin-top:5px}
+.btn-details:hover{background:#D4A017;color:#000}
+.btn-share{margin-top:10px;background:#fff;border:2px solid #eee;padding:11px;border-radius:50px;font-weight:900;font-size:13px;cursor:pointer;width:100%}
+.btn-share:hover{border-color:#25D366;color:#25D366}
+
+/* ===== FOOTER ===== */
+.footer{text-align:center;padding:30px;color:#888;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.header h1{font-size:32px}}
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="badge">PREMIUM ACCESS</div>
-  <h1>වාසනාව පරීක්ෂා කරන්න</h1>
-  <p class="sub">ඔබේ දුරකථන අංකයේ අවසන් ඉලක්කම් 5 ඇතුලත් කරන්න</p>
-  
-  <input id="pinInput" class="input-box" type="tel" maxlength="5" placeholder="•••••">
-  <button class="btn" onclick="checkPin()">CHECK NOW</button>
-  
-  <div id="resultBox" class="result"></div>
-  <p class="small">Secure & Encrypted Verification</p>
+<div id="glow"></div>
+<div class="topbar"><b>LEO CLUB <span>OF WHC</span></b><a href="index.html">← Home</a></div>
+
+<div class="header">
+  <span class="badge">🦁 LEO CLUB OF WHC</span>
+  <h1>Our <span>Projects</span></h1>
+  <p>All Projects details</p>
 </div>
 
-<script>
-const winningPins = ["12345", "56373", "64829"];
+<div class="filter">
+  <button class="active" onclick="filterProj('All',this)">All</button>
+  <button onclick="filterProj('Education',this)">📚 Education</button>
+  <button onclick="filterProj('Environment',this)">🌱 Environment</button>
+  <button onclick="filterProj('Health',this)">❤️ Health</button>
+  <button onclick="filterProj('Community',this)">🤝 Community</button>
+</div>
 
-function checkPin(){
-  const input = document.getElementById('pinInput').value.trim();
-  const resultBox = document.getElementById('resultBox');
-  
-  if(input.length !== 5){
-    resultBox.className = "result lose";
-    resultBox.style.display = "block";
-    resultBox.innerHTML = "⚠️ කරුණාකර ඉලක්කම් 5ක් ඇතුලත් කරන්න";
-    return;
-  }
-  
-  if(winningPins.includes(input)){
-    resultBox.className = "result win";
-    resultBox.innerHTML = "🎉 සුබ පැතුම්! ඔබ දිනා ඇත!<br><b>PIN එක හරි!</b> -  " + input;
-  } else {
-    resultBox.className = "result lose";
-    resultBox.innerHTML = "😔 සමාවන්න, මෙම PIN එක දිනා නැත.<br>නැවත උත්සාහ කරන්න.";
-  }
+<div class="grid" id="grid"></div>
+
+<div class="footer">© 2026 LEO CLUB OF WHC | Leadership • Experience • Opportunity</div>
+
+<script>
+// 👇 METHANA WITHARAI MARU KARAPAN - PROJECT TIKA
+const PROJECTS = [
+  { title:"Book Sale", cat:"Education", desc:"Books wikunala 200+ lamai ta udaw karapu project eka.", img:"poject photo/Beautiful Bookmarks for Every Reader.png", date:"15 Jan 2026", place:"WHC Hall", helped:"200+ Students", link:"project01.html" },
+ //uda eke widiya add karanne
+];
+
+var grid = document.getElementById('grid');
+function showProjects(filter){
+  grid.innerHTML = "";
+  PROJECTS.forEach(function(p){
+    if(filter !== 'All' && p.cat !== filter) return;
+    var d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML =
+      '<div class="card-img"><img src="'+p.img+'" onerror="this.src=\'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=700\'"><span class="date">📅 '+p.date+'</span><span class="cat">'+p.cat+'</span></div>' +
+      '<div class="card-body"><h3>'+p.title+'</h3><p>'+p.desc+'</p>' +
+      '<div class="meta"><span>📍 '+p.place+'</span><span>👥 '+p.helped+'</span></div>' +
+      '<a class="btn-details" href="'+p.link+'">Details ➜</a>' +
+      '<button class="btn-share" onclick="shareProj(\''+p.title+'\',\''+p.link+'\')">Share on WhatsApp ↗</button></div>';
+    grid.appendChild(d);
+  });
 }
+function filterProj(cat, btn){
+  document.querySelectorAll('.filter button').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  showProjects(cat);
+}
+function shareProj(title, link){
+  var fullLink = window.location.origin + '/' + link;
+  var msg = "🦁 *LEO CLUB OF WHC* 🦁\n\n📚 *" + title.toUpperCase() + " - OUR PROJECT*\n\nApi karapu project eka balanna 👇\n" + fullLink + "\n\nJoin Our Family 👉 LEO CLUB OF WHC";
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+}
+showProjects('All');
+
+var glow = document.getElementById('glow');
+  if(glow){
+    document.addEventListener('mousemove', function(e){
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  }
 </script>
 </body>
 </html>
