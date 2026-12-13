@@ -122,5 +122,67 @@ var glow = document.getElementById('glow');
   }
 </script>
 
+<!-- ===== CLUB ANIMATIONS START ===== -->
+<style>
+body{overflow-x:hidden}
+#glow{position:fixed;left:-500px;top:0;width:360px;height:360px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,215,0,.14),transparent 65%);pointer-events:none;z-index:97}
+.e-float{position:fixed;bottom:-40px;pointer-events:none;z-index:98;opacity:0;animation:e-rise linear infinite}
+@keyframes e-rise{10%,85%{opacity:.35}to{transform:translateY(-110vh) rotate(360deg)}}
+h1{text-shadow:0 0 0 transparent;animation:e-glow 3s ease-in-out infinite}
+@keyframes e-glow{50%{text-shadow:0 0 28px rgba(255,215,0,.8)}}
+.event-card{position:relative;overflow:hidden}
+.event-card::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-20deg);pointer-events:none}
+.event-card:hover::after{left:130%;transition:left .8s}
+.event-card:hover .date-box{animation:e-flip .8s}
+@keyframes e-flip{to{transform:perspective(400px) rotateY(360deg)}}
+.e-live{animation:e-pulse 1.5s infinite}
+@keyframes e-pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}100%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+button,.event-card a{transition:scale .25s,box-shadow .25s}
+button:hover,.event-card a:hover{scale:1.07;box-shadow:0 0 20px rgba(255,215,0,.5)}
+.e-bit{position:fixed;width:8px;height:14px;pointer-events:none;z-index:999}
+@media(prefers-reduced-motion:reduce){.e-float{display:none}h1,.e-live,.event-card:hover .date-box{animation:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ease='cubic-bezier(.2,.8,.2,1)';
+  // uda yana club icons
+  ['🦁','🤝','⭐','🌱','🎉','📅'].concat(['🦁','⭐','🤝','🎈']).forEach(function(t,i){
+    var s=document.createElement('span'); s.className='e-float'; s.textContent=t;
+    s.style.left=(i*10+3)+'%'; s.style.fontSize=(16+Math.random()*16)+'px';
+    s.style.animationDuration=(12+Math.random()*10)+'s'; s.style.animationDelay=(Math.random()*8)+'s';
+    document.body.appendChild(s);
+  });
+  function burst(x,y){
+    for(var i=0;i<70;i++){
+      var p=document.createElement('i'); p.className='e-bit'; p.style.left=x+'px'; p.style.top=y+'px';
+      p.style.background=['#FFD700','#22C55E','#3B82F6','#fff'][i%4]; document.body.appendChild(p);
+      var dx=(Math.random()-.5)*600, dy=-Math.random()*250;
+      p.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate(360deg)',offset:.45},{transform:'translate('+dx*1.3+'px,420px) rotate(900deg)',opacity:0}],
+        {duration:1600+Math.random()*700,easing:'ease-out'}).onfinish=(function(n){return function(){n.remove();};})(p);
+    }
+  }
+  setTimeout(function(){ burst(innerWidth/2,200); },600);
+  document.querySelectorAll('.event-card button').forEach(function(b){
+    b.addEventListener('click',function(e){ burst(e.clientX,e.clientY); });
+  });
+  document.querySelectorAll('.event-card span').forEach(function(s){
+    if(s.textContent.indexOf('●')>-1 && s.parentNode.parentNode.parentNode.style.borderLeftColor==='rgb(34, 197, 94)') s.classList.add('e-live');
+  });
+  // cards deparathtin 3D widiyata enawa
+  var cards=Array.from(document.querySelectorAll('.event-card'));
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var i=cards.indexOf(en.target), d=i%2?1:-1;
+      en.target.animate([{opacity:0,transform:'perspective(1000px) translateX('+d*160+'px) rotateY('+d*-35+'deg)'},{opacity:getComputedStyle(en.target).opacity,transform:'perspective(1000px)'}],
+        {duration:1100,delay:i*200,easing:ease,fill:'backwards'});
+      io.unobserve(en.target);
+    });
+  },{threshold:.15});
+  cards.forEach(function(c){ io.observe(c); });
+})();
+</script>
+<!-- ===== CLUB ANIMATIONS END ===== -->
 </body>
 </html>
