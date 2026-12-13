@@ -6,6 +6,8 @@
 <title>Impact - LEO CLUB</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
+
+  #glow{position:fixed;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle, rgba(37,99,235,.18), transparent 70%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:opacity .3s}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0A1931;color:#fff;font-family:'Outfit',sans-serif}
 nav{display:flex;justify-content:space-between;align-items:center;padding:12px 40px;background:#0A1F44;border-bottom:1.5px solid #C9A86A;position:sticky;top:0;z-index:99}
@@ -19,7 +21,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
 </style>
 </head>
 <body>
-
+<div id="glow"></div>
 <nav>
     <div class="nav-left">
   
@@ -108,6 +110,76 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 4
 
 </div>
 
-<script>function goHome(){window.location.href="index.html";}</script>
+<script>function goHome(){window.location.href="index.html";}
+
+  var glow = document.getElementById('glow');
+  if(glow){
+    document.addEventListener('mousemove', function(e){
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  }
+</script>
+<!-- ===== IMPACT ANIMATIONS START ===== -->
+<style>
+body{overflow-x:hidden}
+@media(max-width:700px){.g-two{grid-template-columns:1fr!important}}
+h1{background:linear-gradient(100deg,#E6C875 30%,#fff 50%,#FFA500 70%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:g-shine 3.5s linear infinite}
+@keyframes g-shine{from{background-position:150% 0}to{background-position:-150% 0}}
+.g-card{transition:transform .2s,box-shadow .3s}
+.g-card:hover{box-shadow:0 18px 40px rgba(255,215,0,.3)}
+.g-icon{animation:g-spin 4s ease-in-out infinite}
+@keyframes g-spin{0%,60%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.fill{position:relative;overflow:hidden}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:g-sweep 2s infinite}
+@keyframes g-sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.g-heart{position:fixed;bottom:-30px;pointer-events:none;z-index:98;opacity:0;animation:g-rise linear infinite}
+@keyframes g-rise{15%,80%{opacity:.35}to{transform:translateY(-110vh) rotate(40deg)}}
+button{transition:scale .25s}button:hover{scale:1.07}
+@media(prefers-reduced-motion:reduce){h1,.g-icon,.fill::after{animation:none}.g-heart{display:none}}
+</style>
+<script>
+(function(){
+  var fills=Array.from(document.querySelectorAll('.fill'));
+  var grids=Array.from(document.querySelectorAll('div[style*="display:grid"]'));
+  grids[1].classList.add('g-two');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ease='cubic-bezier(.2,.8,.2,1)';
+  function count(el){
+    var m=el.textContent.match(/^(\d+)(.*)$/); if(!m) return;
+    var t0=performance.now();
+    (function step(t){ var p=Math.max(0,Math.min((t-t0)/1800,1)); el.textContent=Math.round(m[1]*(1-Math.pow(1-p,3)))+m[2]; if(p<1) requestAnimationFrame(step); })(t0);
+  }
+  var cards=Array.from(grids[0].children), panels=Array.from(grids[1].children);
+  var rows=Array.from(panels[1].lastElementChild.children);
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el=en.target, i=Array.from(el.parentNode.children).indexOf(el);
+      var from = rows.indexOf(el)>-1 ? 'translateX(80px)' : 'perspective(900px) rotateY(-80deg) translateY(60px) scale(.8)';
+      el.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],{duration:1000,delay:i*180,easing:ease,fill:'backwards'});
+      if(cards.indexOf(el)>-1) count(el.children[el.children.length-4]);
+      el.querySelectorAll('.fill').forEach(function(f){ f.animate([{width:'0%'},{width:f.style.width}],{duration:1600,delay:400+i*180,easing:ease,fill:'backwards'}); });
+      io.unobserve(el);
+    });
+  },{threshold:.2});
+  cards.concat(panels,rows).forEach(function(el){io.observe(el);});
+  cards.forEach(function(c){
+    c.classList.add('g-card');
+    c.children[c.children.length-5].classList.add('g-icon');
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(700px) rotateY('+x*20+'deg) rotateX('+(-y*20)+'deg) scale(1.04)';
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform='';});
+  });
+  for(var i=0;i<12;i++){
+    var h=document.createElement('span'); h.className='g-heart'; h.textContent=['','','',''][i%4];
+    h.style.left=(i*8+3)+'%'; h.style.fontSize=(14+Math.random()*16)+'px';
+    h.style.animationDuration=(10+Math.random()*9)+'s'; h.style.animationDelay=(Math.random()*8)+'s'; document.body.appendChild(h);
+  }
+})();
+</script>
+<!-- ===== IMPACT ANIMATIONS END ===== -->
 </body>
 </html>
