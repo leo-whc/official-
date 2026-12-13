@@ -178,5 +178,90 @@ function copyLink(){
   else { prompt("Copy karanna:", link); }
 }
 </script>
+<!-- ===== SUPER ANIMATIONS START ===== -->
+<style>
+.info.full{background:linear-gradient(120deg,#0A1931,#1b2f5e,#0A1931)!important;border:2px solid #FFD700}
+#f-bar{position:fixed;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#FFD700,#ff0000);transform-origin:left;transform:scaleX(0);z-index:200}
+#heroImg{animation:f-zoom 14s ease-in-out infinite alternate}
+@keyframes f-zoom{to{scale:1.15}}
+.f-book{position:absolute;bottom:-30px;pointer-events:none;animation:f-rise linear infinite;opacity:0}
+@keyframes f-rise{15%,80%{opacity:.8}to{transform:translateY(-95vh) rotateY(720deg)}}
+.badge{animation:f-pulse 1.8s infinite}
+@keyframes f-pulse{0%{box-shadow:0 0 0 0 rgba(255,215,0,.8)}100%{box-shadow:0 0 0 14px rgba(255,215,0,0)}}
+.info{transition:transform .25s,box-shadow .25s}.info:hover{box-shadow:0 14px 30px rgba(255,215,0,.45)}
+.gallery img{transition:transform .25s,box-shadow .3s}.gallery img:hover{box-shadow:0 16px 36px rgba(255,215,0,.5)}
+#f-box{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+#f-box img{max-width:100%;max-height:100%;width:auto}
+.timeline{border-left-color:transparent;position:relative}
+.timeline::before{content:"";position:absolute;left:-3px;top:0;bottom:0;width:3px;background:#FFD700;transform-origin:top;transform:scaleY(var(--p,0))}
+.quote{border:1px solid #FFD700;animation:f-glow 3s ease-in-out infinite}
+@keyframes f-glow{50%{box-shadow:0 0 35px rgba(255,215,0,.45)}}
+.btn-wa,.btn-copy{transition:scale .2s}.btn-wa:hover,.btn-copy:hover{scale:1.06}
+.f-bit{position:fixed;width:8px;height:13px;pointer-events:none;z-index:400}
+@media(prefers-reduced-motion:reduce){#heroImg,.f-book,.badge,.quote{animation:none}}
+</style>
+<script>
+(function(){
+  // photo click -> page eke ma loku wela penawa
+  var box=document.createElement('div'); box.id='f-box'; var big=document.createElement('img'); box.appendChild(big); document.body.appendChild(box);
+  box.onclick=function(){box.style.display='none';};
+  addEventListener('keydown',function(e){ if(e.key==='Escape') box.style.display='none'; });
+  document.getElementById('gallery').addEventListener('click',function(e){
+    if(e.target.tagName!=='IMG') return;
+    e.stopPropagation(); big.src=e.target.src; box.style.display='flex';
+    if(big.animate) big.animate([{transform:'perspective(900px) rotateY(80deg) scale(.4)',opacity:0},{transform:'none',opacity:1}],500);
+  },true);
+  var tl=document.getElementById('timeline'), bar=document.createElement('div'); bar.id='f-bar'; document.body.appendChild(bar);
+  function scroll(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')';
+    var r=tl.getBoundingClientRect();
+    tl.style.setProperty('--p',Math.max(0,Math.min((innerHeight*.75-r.top)/r.height,1)));
+  }
+  addEventListener('scroll',scroll,{passive:true}); scroll();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ease='cubic-bezier(.2,.8,.2,1)';
+  // title wachana 3D widiyata
+  var h=document.getElementById('heroTitle'), words=h.textContent.split(' '); h.textContent='';
+  words.forEach(function(w,i){
+    var s=document.createElement('span'); s.textContent=w; s.style.display='inline-block'; h.appendChild(s); h.appendChild(document.createTextNode(' '));
+    s.animate([{opacity:0,transform:'perspective(600px) rotateX(-90deg) translateY(60px)'},{opacity:1,transform:'none'}],{duration:900,delay:300+i*250,easing:ease,fill:'backwards'});
+  });
+  var hero=document.querySelector('.hero');
+  for(var i=0;i<12;i++){
+    var b=document.createElement('span'); b.className='f-book'; b.textContent=['📚','🔖','⭐','📖'][i%4];
+    b.style.left=(i*8+3)+'%'; b.style.fontSize=(16+Math.random()*16)+'px';
+    b.style.animationDuration=(8+Math.random()*7)+'s'; b.style.animationDelay=(Math.random()*6)+'s'; hero.appendChild(b);
+  }
+  // cards, photos, timeline: scroll karaddi ekin eka
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el=en.target, i=Array.from(el.parentNode.children).indexOf(el), d=i%2?1:-1;
+      el.animate([{opacity:0,transform:'perspective(800px) translateX('+d*90+'px) rotateY('+d*-60+'deg)'},{opacity:1,transform:'none'}],{duration:1000,delay:(i%4)*150,easing:ease,fill:'backwards'});
+      io.unobserve(el);
+    });
+  },{threshold:.2});
+  document.querySelectorAll('.info,.gallery img,.t-item').forEach(function(el){io.observe(el);});
+  document.querySelectorAll('.info,.gallery img').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(700px) rotateY('+x*18+'deg) rotateX('+(-y*18)+'deg) scale(1.04)';
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform='';});
+  });
+  // share karaddi confetti
+  document.querySelector('.share-bar').addEventListener('click',function(e){
+    if(!e.target.closest('button')) return;
+    for(var i=0;i<60;i++){
+      var p=document.createElement('i'); p.className='f-bit'; p.style.left=e.clientX+'px'; p.style.top=e.clientY+'px';
+      p.style.background=['#FFD700','#25D366','#ff0000','#3B82F6'][i%4]; document.body.appendChild(p);
+      p.animate([{transform:'none',opacity:1},{transform:'translate('+(Math.random()-.5)*500+'px,'+(-80-Math.random()*400)+'px) rotate(720deg)',opacity:0}],{duration:1400,easing:'ease-out'})
+       .onfinish=(function(n){return function(){n.remove();};})(p);
+    }
+  });
+})();
+</script>
+<!-- ===== SUPER ANIMATIONS END ===== -->
 </body>
 </html>
